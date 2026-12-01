@@ -1,4 +1,4 @@
-We're excited to announce Bublik v2.20.2! <br />
+We're excited to announce Bublik v2.20.3! <br />
 This release adds an **iteration matrix**, lets you **classify results** across
 several runs from History and the Multiple runs page, and introduces **access
 tokens** for agents and scripts. The **Runs charts** are redesigned, the
@@ -297,8 +297,10 @@ docs, replacing the old help dialogs.
   `50m 12.345s`. A run over midnight is counted whole, and a run that has not
   finished shows only its dates.
 - **Dashboard.** Hover a badge cut by its column to see its whole value. NOK
-  badges take the run page's red, a `0` is outlined, and while the table has
-  a NOK column the other badge columns no longer take red. Executed
+  counts are amber, and a `0` is plain text that no longer links to the run.
+  To colour NOK counts red, as the run page does, turn on **Colour NOK counts
+  red** in **Settings → Preferences → Dashboard**. While the table has a NOK
+  column, no other badge column takes its colour or red. Executed
   percentages line up, and hovering a row no longer marks every cut cell in
   it.
 - **Rules.** Edit and Duplicate show the saved values, Duplicate keeps the
@@ -319,7 +321,7 @@ The `nginx_conf` and `run_side_servers` deployment steps require root rights. If
 
 1. `cd bublik`
 2. `git remote update`
-3. `git checkout v2.20.2`
+3. `git checkout v2.20.3`
 4. `./scripts/deploy --steps pip_requirements django_settings celery_service nginx_conf migrate_db run_side_servers run_services`
 
 ### Frontend Update
@@ -328,7 +330,7 @@ The `nginx_conf` and `run_side_servers` deployment steps require root rights. If
 2. Synchronize the mirrors
 3. `cd bublik-ui`
 4. `git remote update`
-5. `git checkout v2.20.2`
+5. `git checkout v2.20.3`
 
 ### Documentation Update
 
@@ -336,7 +338,7 @@ The `nginx_conf` and `run_side_servers` deployment steps require root rights. If
 2. Synchronize the mirrors
 3. `cd bublik-docs`
 4. `git remote update`
-5. `git checkout v2.20.2`
+5. `git checkout v2.20.3`
 
 ### Docker Instance Update
 
@@ -345,7 +347,7 @@ The `nginx_conf` and `run_side_servers` deployment steps require root rights. If
 task backup:create
 
 # 2. Update the image tag in the .env file
-sed -i "s/^IMAGE_TAG=.*/IMAGE_TAG=2.20.2/" .env
+sed -i "s/^IMAGE_TAG=.*/IMAGE_TAG=2.20.3/" .env
 
 # 3. Pull the latest docker image
 task pull
@@ -378,6 +380,7 @@ task up
 * **classification:** write rules as specific as the classified results ([f203345](https://github.com/ts-factory/bublik-ui/commit/f20334503b8dd0c407151a8d78bfcf94fafe868c))
 * **dashboard:** open cut text cells like an issue description ([a566221](https://github.com/ts-factory/bublik-ui/commit/a56622166a71eb0d42c55079bd8a697f733a9247))
 * **dashboard:** open run comments from a button in the Notes column ([04a0635](https://github.com/ts-factory/bublik-ui/commit/04a06354963cdaf62742624a3315fa2f50727381))
+* **dashboard:** make red NOK badges a preference, off by default ([180ea7e](https://github.com/ts-factory/bublik-ui/commit/180ea7ef26d08705030f9e3db3d763b16bf15db2))
 * **history:** pick linear rows to classify them ([7b996cc](https://github.com/ts-factory/bublik-ui/commit/7b996cccd83deea35237f9e3b0a3cccd8cfe62dd))
 * **history:** pick verdict groups to classify them ([a775563](https://github.com/ts-factory/bublik-ui/commit/a775563d77380d300579933b9d6fdb5a8348915d))
 * **history:** select all listed linear rows from the popover ([f368501](https://github.com/ts-factory/bublik-ui/commit/f3685017fa3d2a6149fbfe30222da540c2b2fab4))
@@ -442,6 +445,8 @@ task up
 * **dashboard:** line up Executed percentages beside the progress icon ([d7eaf1e](https://github.com/ts-factory/bublik-ui/commit/d7eaf1ea20d4f14594740979473d79affafe8f63))
 * **dashboard:** show a cut cell whole in one card ([86166ea](https://github.com/ts-factory/bublik-ui/commit/86166ea409f26cc2bf4457618342a41a08a60010))
 * **dashboard:** show the open arrow on the hovered cell only ([388158e](https://github.com/ts-factory/bublik-ui/commit/388158ee6559a802a87654cc1ce49ae39fddf00b))
+* **dashboard:** drop the run link from a NOK of 0 ([3fac6c1](https://github.com/ts-factory/bublik-ui/commit/3fac6c17a8dd24d2b8285fc174b62ddba0248c26))
+* **dashboard:** show a NOK of 0 without an outline ([4e8040e](https://github.com/ts-factory/bublik-ui/commit/4e8040eb9981555ca8abaf66efb066a13bc9519e))
 * **history:** keep the result card's width and height steady ([626596c](https://github.com/ts-factory/bublik-ui/commit/626596cc1381a623b3b6ca115ada310dc445848d))
 * **import:** copy every column of the import log ([b5a15be](https://github.com/ts-factory/bublik-ui/commit/b5a15be2a46a99572858e8b276ab79977abc0dc3))
 * **log:** keep the layout of the legacy /log/:id/:old link ([e48c72a](https://github.com/ts-factory/bublik-ui/commit/e48c72a4665a5134bc25eebfa62345dab04c8e3d))
