@@ -1,11 +1,11 @@
 ---
-title: Release v2.20.1
+title: Release v2.20.2
 authors: [okt-limonikas, ol-nata]
 tags: [release]
-slug: release-v2.20.1
+slug: release-v2.20.2
 ---
 
-We're excited to announce Bublik v2.20.1! <br />
+We're excited to announce Bublik v2.20.2! <br />
 This release adds an **iteration matrix**, lets you **classify results** across
 several runs from History and the Multiple runs page, and introduces **access
 tokens** for agents and scripts. The **Runs charts** are redesigned, the
@@ -326,7 +326,7 @@ The `nginx_conf` and `run_side_servers` deployment steps require root rights. If
 
 1. `cd bublik`
 2. `git remote update`
-3. `git checkout v2.20.1`
+3. `git checkout v2.20.2`
 4. `./scripts/deploy --steps django_settings celery_service nginx_conf migrate_db run_side_servers run_services`
 
 ### Frontend Update
@@ -335,7 +335,7 @@ The `nginx_conf` and `run_side_servers` deployment steps require root rights. If
 2. Synchronize the mirrors
 3. `cd bublik-ui`
 4. `git remote update`
-5. `git checkout v2.20.1`
+5. `git checkout v2.20.2`
 
 ### Documentation Update
 
@@ -343,7 +343,7 @@ The `nginx_conf` and `run_side_servers` deployment steps require root rights. If
 2. Synchronize the mirrors
 3. `cd bublik-docs`
 4. `git remote update`
-5. `git checkout v2.20.1`
+5. `git checkout v2.20.2`
 
 ### Docker Instance Update
 
@@ -352,7 +352,7 @@ The `nginx_conf` and `run_side_servers` deployment steps require root rights. If
 task backup:create
 
 # 2. Update the image tag in the .env file
-sed -i "s/^IMAGE_TAG=.*/IMAGE_TAG=2.20.1/" .env
+sed -i "s/^IMAGE_TAG=.*/IMAGE_TAG=2.20.2/" .env
 
 # 3. Pull the latest docker image
 task pull
@@ -530,6 +530,8 @@ task up
 - **importruns:** fix run losing logs link on failed force import ([cc22999](https://github.com/ts-factory/bublik/commit/cc22999f0144119a065a66b27956008242fcff16))
 - **docs:** fix 404 for doc pages with dots in their name ([7bccbce](https://github.com/ts-factory/bublik/commit/7bccbce795a7efbbaaa1ec81dfea4f738c548ef4))
 - **core:** fix categories with no patterns not getting new metas ([29d85ea](https://github.com/ts-factory/bublik/commit/29d85eaebccc12eae5e23fdcbd8fff7b5810a204))
+- **tests:** fix the test of locating invalid import data ([c481f04](https://github.com/ts-factory/bublik/commit/c481f049e0a74982f3532b0210093f2449caa1c3))
+- **requirements:** support Python versions below 3.11.5 ([ad942fd](https://github.com/ts-factory/bublik/commit/ad942fdbe622396844e91b80a12047ca9fc1e15a))
 
 #### 🚀 New Feature
 
