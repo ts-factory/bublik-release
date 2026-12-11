@@ -49,8 +49,20 @@ This command starts a local development server and opens up a browser window. Mo
 
 ## Build
 
+:::tip
+A deployment does not have to build the documentation: every release carries
+the build. See [Release Archives](./03-release-archives.md).
+:::
+
 1. `pnpm install` - to install dependencies for building
-2. `BASE_URL="/prefix/docs/" URL="http://localhost" pnpm build`
+2. `./scripts/pack-release.sh v0.0.0` - to build the site the way a release
+   does and pack it into `dist/bublik-docs.tar.gz`. This build is served at
+   any URL prefix, see
+   [One Build for Every URL Prefix](./03-release-archives.md#one-build-for-every-url-prefix).
+
+To build for one path instead:
+
+`BASE_URL="/prefix/docs/" URL="http://localhost" pnpm build`
 
 ### Parameter Descriptions
 
