@@ -1,0 +1,85 @@
+name: Release
+
+# Builds the documentation of a version once and attaches it to the GitHub
+# release of its tag. The build serves every deployment, whatever URL prefix
+# it has: see scripts/pack-release.sh.
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Tag to build and release, e.g. v2.20.3
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ inputs.tag || github.ref_name }}
+  cancel-in-progress: false
+
+env:
+  TAG: ${{ inputs.tag || github.ref_name }}
+
+jobs:
+  release:
+    name: Release documentation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: refs/tags/${{ env.TAG }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: pnpm/action-setup@v4
+        name: Install pnpm
+        with:
+          run_install: false
+          version: 10
+
+      - name: Get pnpm store directory
+        id: pnpm-cache
+        shell: bash
+        run: |
+          echo "STORE_PATH=$(pnpm store path)" >> $GITHUB_OUTPUT
+
+      - uses: actions/cache@v4
+        name: Setup pnpm cache
+        with:
+          path: ${{ steps.pnpm-cache.outputs.STORE_PATH }}
+          key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
+          restore-keys: |
+            ${{ runner.os }}-pnpm-store-
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build and pack
+        run: ./scripts/pack-release.sh "$TAG"
+
+      - name: Write release notes
+        run: node scripts/release-notes.mjs "$TAG" > "$RUNNER_TEMP/notes.md"
+
+      # A release that exists keeps its notes and gets the files again, so the
+      # workflow can be run for a tag released before it was added.
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view "$TAG" > /dev/null 2>&1; then
+            args=(--title "$TAG" --verify-tag)
+            [[ "$TAG" == *-* ]] && args+=(--prerelease)
+            if [[ -s "$RUNNER_TEMP/notes.md" ]]; then
+              args+=(--notes-file "$RUNNER_TEMP/notes.md")
+            else
+              args+=(--generate-notes)
+            fi
+            gh release create "$TAG" "${args[@]}"
+          fi
+          gh release upload "$TAG" dist/bublik-docs.tar.gz dist/bublik-docs.tar.gz.sha256 --clobber

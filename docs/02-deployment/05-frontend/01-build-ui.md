@@ -8,7 +8,7 @@ title: Build UI
   - [Prerequisites](#prerequisites)
   - [Verify Installation](#verify-installation)
   - [Building the Frontend](#building-the-frontend)
-    - [Parameter Descriptions:](#parameter-descriptions)
+    - [Building for One Path](#building-for-one-path)
   - [Running Locally with Docker](#running-locally-with-docker)
   - [Notes and Caveats](#notes-and-caveats)
 <!--toc:end-->
@@ -48,14 +48,29 @@ Run the following commands to confirm the setup:
 
 ## Building the Frontend
 
+:::tip
+A deployment does not have to build the UI: every release carries the build.
+See [Release Archives](./03-release-archives.md).
+:::
+
 Use the following command to build the frontend:
 
-`BASE_URL="$BASE_URL" nx run bublik:build --base="$BASE_URL" --outputPath=../dist/"$OUTPUT_FOLDER" --sourcemap="true"`
+`nx run bublik:build --sourcemap="true"`
 
-### Parameter Descriptions:
+The output is in `dist/apps/bublik`. The build is not tied to a path: it is
+served at any URL prefix, and the web server tells it where it is. See
+[One Build for Every URL Prefix](./03-release-archives.md#one-build-for-every-url-prefix).
+
+To pack the build the way a release does, run `pnpm run release:pack`. The
+archives appear in `dist/release`.
+
+### Building for One Path
+
+`nx run bublik:build --base="$BASE_URL" --outputPath=../dist/"$OUTPUT_FOLDER" --sourcemap="true"`
 
 - **`BASE_URL`**  
-  Specifies the base path for the application (e.g., `/prefix/v2`).
+  The path the application is served at (e.g., `/prefix/v2`). Such a build
+  works at that path only and needs nothing from the web server.
 
   - Ensure the path starts with a `/`.
   - Do not include a trailing `/`.
