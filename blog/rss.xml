@@ -4,10 +4,378 @@
         <title>Bublik Blog</title>
         <link>https://ts-factory.github.io/bublik-release/blog</link>
         <description>Bublik Blog</description>
-        <lastBuildDate>Tue, 10 Nov 2026 00:00:00 GMT</lastBuildDate>
+        <lastBuildDate>Fri, 11 Dec 2026 00:00:00 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <language>en</language>
+        <item>
+            <title><![CDATA[Release v2.21.0]]></title>
+            <link>https://ts-factory.github.io/bublik-release/blog/release-v2.21.0</link>
+            <guid>https://ts-factory.github.io/bublik-release/blog/release-v2.21.0</guid>
+            <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[We're excited to announce Bublik v2.21.0!]]></description>
+            <content:encoded><![CDATA[<p>We're excited to announce Bublik v2.21.0! <br>
+AI agents connected to the <strong>MCP server</strong>, and the <strong>chat assistant</strong>, can now
+do triage work: classify failures, manage issues and rules, and comment on runs
+and tests. The run table gets a <strong>Duration</strong> column, the Runs table shows each
+<strong>run ID</strong>, and <strong>undefined measurement values</strong> read N/A instead of 0.</p>
+<h3 class="anchor anchorTargetStickyNavbar_vJ4H" id="whats-new">What's New<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.21.0#whats-new" class="hash-link" aria-label="Direct link to What's New" title="Direct link to What's New" translate="no">​</a></h3>
+<p><strong>Write Tools for Agents and the Chat</strong> <br>
+Ask an agent to classify a run's failures, follow an issue or comment on a run,
+and it does it as you.</p>
+<p><strong>Duration Column</strong> <br>
+See how long each package and test took on the run page, and sort by it.</p>
+<p><strong>Run ID on the Runs Table</strong> <br>
+Every row shows its run ID, and a click copies it.</p>
+<p><strong>Undefined Measurement Values</strong> <br>
+A value that is not a number reads N/A and leaves a gap in the chart.</p>
+<p><strong>Dashboard Grid for Everyone</strong> <br>
+The grid table leaves Beta and replaces the old dashboard table.</p>
+<p><strong>Multiple Runs Page</strong> <br>
+Runs of different parts of a suite merge into one row per test, and run tabs
+that don't fit fold into a menu.</p>
+<h2 class="anchor anchorTargetStickyNavbar_vJ4H" id="highlights">Highlights<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.21.0#highlights" class="hash-link" aria-label="Direct link to Highlights" title="Direct link to Highlights" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_vJ4H" id="write-tools-for-agents-and-the-chat">Write Tools for Agents and the Chat<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.21.0#write-tools-for-agents-and-the-chat" class="hash-link" aria-label="Direct link to Write Tools for Agents and the Chat" title="Direct link to Write Tools for Agents and the Chat" translate="no">​</a></h3>
+<p>Until now an agent connected to the <a class="" href="https://ts-factory.github.io/bublik-release/configuration/mcp">MCP server</a>, and the
+chat assistant, could only read. Now they can also:</p>
+<ul>
+<li class=""><strong>Triage a run.</strong> "Which failures of this run aren't classified yet?", then
+classify them under an existing issue or a new one. A rule made this way
+keeps classifying later runs.</li>
+<li class=""><strong>Follow an issue.</strong> List issues by state, category, date or test, see every
+result classified under one across runs, close or reopen it, link it to a
+bug.</li>
+<li class=""><strong>Manage rules.</strong> Create a rule, change what it matches, switch it off and
+on, delete it, or apply the project's rules to a run imported before they
+existed.</li>
+<li class=""><strong>Search History by classification.</strong> Only the results under an issue, of a
+category, the explained ones, or the failures nobody has triaged.</li>
+<li class=""><strong>Comment</strong> on runs and tests, and <strong>mark a run compromised</strong> with a comment
+and a bug reference.</li>
+<li class=""><strong>Administer</strong> (administrators only): read and edit configs with their
+versions and schemas, create, rename and delete projects.</li>
+</ul>
+<p>Every change is made as you and follows the same permission rule as the
+matching button in the UI. The server now has 50 tools, where it had 27: 29
+reads, 14 writes and 7 admin tools.</p>
+<h4 class="anchor anchorTargetStickyNavbar_vJ4H" id="who-may-call-what">Who May Call What<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.21.0#who-may-call-what" class="hash-link" aria-label="Direct link to Who May Call What" title="Direct link to Who May Call What" translate="no">​</a></h4>
+<table><thead><tr><th>Tools</th><th>Needs</th></tr></thead><tbody><tr><td>Read tools</td><td>Nothing, as before</td></tr><tr><td>Run comment and compromised mark</td><td>An access token</td></tr><tr><td>Test comments</td><td>A token and the <code>manage_test_comments</code> permission in the project</td></tr><tr><td>Issues, rules and classification</td><td>A token and the <code>manage_issues</code> permission in every project touched</td></tr><tr><td>Configs and projects</td><td>An administrator's token</td></tr></tbody></table>
+<p>An agent is only offered the tools it may call. Without a token it sees the
+read tools alone.</p>
+<h4 class="anchor anchorTargetStickyNavbar_vJ4H" id="how-to-get-write-access">How to Get Write Access<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.21.0#how-to-get-write-access" class="hash-link" aria-label="Direct link to How to Get Write Access" title="Direct link to How to Get Write Access" translate="no">​</a></h4>
+<ol>
+<li class="">
+<p><strong>Create an access token.</strong> Open <strong>Settings → Access Tokens</strong> from the
+account menu, click <strong>New token</strong> and copy it. It's shown only once. See
+<a class="" href="https://ts-factory.github.io/bublik-release/blog/release-v2.20.3#access-tokens">Access Tokens</a> in v2.20.3.</p>
+</li>
+<li class="">
+<p><strong>Give the token to your MCP client</strong> as an <code>Authorization: Bearer</code> header.
+The examples read it from a <code>BUBLIK_TOKEN</code> environment variable, so it
+stays out of your config files.</p>
+<p><strong>OpenCode:</strong></p>
+<div class="language-json codeBlockContainer_b6R5 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_he_m"><pre tabindex="0" class="prism-code language-json codeBlock_p1Hz thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_iZdR"><div class="token-line" style="color:#393A34"><span class="token punctuation" style="color:#393A34">{</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">  </span><span class="token property" style="color:#36acaa">"bublik-mcp"</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token punctuation" style="color:#393A34">{</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    </span><span class="token property" style="color:#36acaa">"type"</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token string" style="color:#e3116c">"remote"</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    </span><span class="token property" style="color:#36acaa">"url"</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token string" style="color:#e3116c">"https://&lt;bublik_url&gt;/mcp"</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    </span><span class="token property" style="color:#36acaa">"oauth"</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token boolean" style="color:#36acaa">false</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    </span><span class="token property" style="color:#36acaa">"headers"</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token punctuation" style="color:#393A34">{</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">      </span><span class="token property" style="color:#36acaa">"Authorization"</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token string" style="color:#e3116c">"Bearer {env:BUBLIK_TOKEN}"</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    </span><span class="token punctuation" style="color:#393A34">}</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">  </span><span class="token punctuation" style="color:#393A34">}</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain"></span><span class="token punctuation" style="color:#393A34">}</span><br></div></code></pre></div></div>
+<p><strong>Claude Code:</strong></p>
+<div class="language-json codeBlockContainer_b6R5 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_he_m"><pre tabindex="0" class="prism-code language-json codeBlock_p1Hz thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_iZdR"><div class="token-line" style="color:#393A34"><span class="token punctuation" style="color:#393A34">{</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">  </span><span class="token property" style="color:#36acaa">"bublik-mcp"</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token punctuation" style="color:#393A34">{</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    </span><span class="token property" style="color:#36acaa">"type"</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token string" style="color:#e3116c">"http"</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    </span><span class="token property" style="color:#36acaa">"url"</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token string" style="color:#e3116c">"https://&lt;bublik_url&gt;/mcp"</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    </span><span class="token property" style="color:#36acaa">"headers"</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token punctuation" style="color:#393A34">{</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">      </span><span class="token property" style="color:#36acaa">"Authorization"</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token string" style="color:#e3116c">"Bearer ${BUBLIK_TOKEN}"</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    </span><span class="token punctuation" style="color:#393A34">}</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">  </span><span class="token punctuation" style="color:#393A34">}</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain"></span><span class="token punctuation" style="color:#393A34">}</span><br></div></code></pre></div></div>
+<p><strong>Codex:</strong></p>
+<div class="language-toml codeBlockContainer_b6R5 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_he_m"><pre tabindex="0" class="prism-code language-toml codeBlock_p1Hz thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_iZdR"><div class="token-line" style="color:#393A34"><span class="token plain">[mcp_servers.bublik-mcp]</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">url = "https://&lt;bublik_url&gt;/mcp"</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">bearer_token_env_var = "BUBLIK_TOKEN"</span><br></div></code></pre></div></div>
+<p>The <strong>MCP client setup</strong> block shown with a new token has the same
+snippets with your token and URL filled in.</p>
+</li>
+<li class="">
+<p><strong>Check your permissions.</strong> Administrators may do everything. Other users
+may classify and manage issues in a project only when its <code>per_conf</code> lists
+<code>manage_issues</code> in <code>NOT_PERMISSION_REQUIRED_ACTIONS</code>, and comment on tests
+when it lists <code>manage_test_comments</code>:</p>
+<div class="language-json codeBlockContainer_b6R5 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_he_m"><pre tabindex="0" class="prism-code language-json codeBlock_p1Hz thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_iZdR"><div class="token-line" style="color:#393A34"><span class="token property" style="color:#36acaa">"NOT_PERMISSION_REQUIRED_ACTIONS"</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token punctuation" style="color:#393A34">[</span><span class="token string" style="color:#e3116c">"manage_issues"</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"> </span><span class="token string" style="color:#e3116c">"manage_test_comments"</span><span class="token punctuation" style="color:#393A34">]</span><br></div></code></pre></div></div>
+<p>Ask an administrator if your project's config doesn't list them.</p>
+</li>
+<li class="">
+<p><strong>Restart the client</strong> and ask it which Bublik tools it has. Tools such as
+<code>classify_results</code> or <code>edit_run_comment</code> should be among them.</p>
+</li>
+</ol>
+<p>The <strong>chat assistant</strong> needs no token: it acts as the user signed in, with
+that user's permissions.</p>
+<div class="theme-admonition theme-admonition-warning admonition_XaGX alert alert--warning"><div class="admonitionHeading_wjTz"><span class="admonitionIcon_jHo2"><svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8.893 1.5c-.183-.31-.52-.5-.887-.5s-.703.19-.886.5L.138 13.499a.98.98 0 0 0 0 1.001c.193.31.53.501.886.501h13.964c.367 0 .704-.19.877-.5a1.03 1.03 0 0 0 .01-1.002L8.893 1.5zm.133 11.497H6.987v-2.003h2.039v2.003zm0-3.004H6.987V5.987h2.039v4.006z"></path></svg></span>warning</div><div class="admonitionContent_wnH1"><p>The chat is told to ask before it removes or replaces anything, but that is an
+instruction, not a guard. Logs, comments and issue titles are text anyone may
+have written. An agent can do whatever your token can do, so give each client
+its own token and revoke it when it's no longer needed. Administrators can turn
+the write tools off, see <a href="https://ts-factory.github.io/bublik-release/blog/release-v2.21.0#write-tools" class="">Write Tools</a>.</p></div></div>
+<h4 class="anchor anchorTargetStickyNavbar_vJ4H" id="renamed-and-removed-tools">Renamed and Removed Tools<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.21.0#renamed-and-removed-tools" class="hash-link" aria-label="Direct link to Renamed and Removed Tools" title="Direct link to Renamed and Removed Tools" translate="no">​</a></h4>
+<p>Eight read tools only differed from another by a default or by which half of
+an answer they returned. A client or prompt that names one of them has to
+switch:</p>
+<table><thead><tr><th>Removed</th><th>Use instead</th></tr></thead><tbody><tr><td><code>get_dashboard_today</code></td><td><code>get_dashboard</code> without a date</td></tr><tr><td><code>get_latest_dashboard_date</code></td><td><code>get_dashboard</code> without a date: the answer has the date</td></tr><tr><td><code>get_history_grouped</code></td><td><code>get_history</code> with <code>group_by_iteration=True</code></td></tr><tr><td><code>get_log_line</code></td><td><code>get_log_lines</code> with the line as <code>start_line</code> and <code>end_line</code></td></tr><tr><td><code>get_log_html_url</code></td><td><code>get_log_urls</code>, the <code>html_url</code> field</td></tr><tr><td><code>get_result_artifacts_and_verdicts</code></td><td><code>get_result_details</code></td></tr><tr><td><code>list_runs_today</code></td><td><code>list_runs</code> with today as <code>start_date</code> and <code>finish_date</code></td></tr><tr><td><code>get_project</code></td><td><code>list_projects</code></td></tr></tbody></table>
+<p>Other tool changes:</p>
+<ul>
+<li class=""><code>get_history</code> and <code>get_run_leaf_results</code> filter by issue and category, and
+show the issues of each result.</li>
+<li class=""><code>get_result_details</code> returns its parameters again, which came back empty.</li>
+<li class=""><code>get_log_overview</code> names the depth column of the scenario log, so the
+columns after the line number are read under the right names. It also shows
+the descriptions of the parameters and the scenario outline, when the log
+has them.</li>
+<li class="">Log lines name the measurement they hold, such as
+<code>[MEASUREMENT: throughput]</code>.</li>
+<li class="">The log tools read a log with fields they don't know, where they failed on
+the whole log.</li>
+<li class="">What a tool refuses reaches the agent as a plain message, such as
+<code>state: Expected any of: open, closed.</code>, instead of a Python error.</li>
+<li class="">The chat knows the token limits of models newer than Claude Opus 4.7.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_vJ4H" id="duration-column">Duration Column<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.21.0#duration-column" class="hash-link" aria-label="Direct link to Duration Column" title="Direct link to Duration Column" translate="no">​</a></h3>
+<p>The run table can show how long each package and test took. Open
+<strong>Columns</strong> and turn on <strong>Duration</strong>:</p>
+<p><img decoding="async" loading="lazy" alt="Run table sorted by duration" src="https://ts-factory.github.io/bublik-release/assets/images/duration-column-e85b79e7e57542aeb108b83a25bada09.webp" width="3244" height="904" class="img_kwGz"></p>
+<ol>
+<li class=""><strong>Duration</strong> in the Columns menu. It's off unless the project's
+<code>default_columns</code> lists <code>duration</code>.</li>
+<li class=""><strong>Sort</strong> by it like the other numeric columns.</li>
+<li class=""><strong>Longest first.</strong> The exact seconds show on hover.</li>
+</ol>
+<p>The column reads <code>HH:MM:SS</code>. To read it as the log does (<code>36m 30.074s</code>), turn
+on <strong>Show durations as 1m 25s</strong> in <strong>Settings → Preferences → Run</strong>:</p>
+<p><img decoding="async" loading="lazy" alt="Duration format preference" src="https://ts-factory.github.io/bublik-release/assets/images/duration-preference-1f25b57faadbfdc8601fb877a0f89f1c.webp" width="1580" height="350" class="img_kwGz"></p>
+<p>Compared runs add their durations up. A node that hasn't finished has an empty
+cell. Runs imported before the update show their durations too.</p>
+<h3 class="anchor anchorTargetStickyNavbar_vJ4H" id="run-id-on-the-runs-table">Run ID on the Runs Table<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.21.0#run-id-on-the-runs-table" class="hash-link" aria-label="Direct link to Run ID on the Runs Table" title="Direct link to Run ID on the Runs Table" translate="no">​</a></h3>
+<p>Each row of the Runs table shows its run ID over the <strong>Dates</strong> column:</p>
+<p><img decoding="async" loading="lazy" alt="Run ID chips on the Runs table" src="https://ts-factory.github.io/bublik-release/assets/images/run-id-029e92409cdfcb9258688c0bb9b242c8.webp" width="1280" height="712" class="img_kwGz"></p>
+<ol>
+<li class=""><strong>Run ID</strong> of each row.</li>
+<li class=""><strong>Click to copy</strong> the bare number, such as <code>29411</code>. The row isn't selected.</li>
+</ol>
+<p>The run and issue IDs in the sidebar are darker, to read better.</p>
+<h3 class="anchor anchorTargetStickyNavbar_vJ4H" id="undefined-measurement-values">Undefined Measurement Values<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.21.0#undefined-measurement-values" class="hash-link" aria-label="Direct link to Undefined Measurement Values" title="Direct link to Undefined Measurement Values" translate="no">​</a></h3>
+<p>Test Environment logs a measurement value that is not a finite number (NaN or
+infinity) as undefined. It's no longer drawn as 0:</p>
+<p><img decoding="async" loading="lazy" alt="Report record with undefined values" src="https://ts-factory.github.io/bublik-release/assets/images/undefined-values-cf16d5d84a455db137f6895589f012ff.webp" width="3192" height="918" class="img_kwGz"></p>
+<ol>
+<li class=""><strong>An undefined value</strong> reads N/A.</li>
+<li class=""><strong>A gain</strong> against an undefined or zero base reads N/A, where it read
+<code>NaN</code>.</li>
+<li class=""><strong>A real 0</strong> stays 0.</li>
+</ol>
+<p>Charts in reports, History and measurements leave a gap where the value is
+undefined, and the tooltip reads N/A. The measurements table shows N/A without
+units.</p>
+<p>A run whose log has such a value is imported now, where its import failed.</p>
+<h3 class="anchor anchorTargetStickyNavbar_vJ4H" id="dashboard-grid-for-everyone">Dashboard Grid for Everyone<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.21.0#dashboard-grid-for-everyone" class="hash-link" aria-label="Direct link to Dashboard Grid for Everyone" title="Direct link to Dashboard Grid for Everyone" translate="no">​</a></h3>
+<p>The grid dashboard table leaves <strong>Settings → Beta</strong> and replaces the old one
+for everyone. Counts line up in their columns, since every badge now has
+digits of the same width.</p>
+<p><img decoding="async" loading="lazy" alt="Dashboard grid table" src="https://ts-factory.github.io/bublik-release/assets/images/dashboard-3701f25f867c12d3cc0fa467907f37c6.webp" width="1612" height="624" class="img_kwGz"></p>
+<ol>
+<li class=""><strong>Counts</strong> with equal-width digits, so badges of the same length are the
+same width.</li>
+</ol>
+<p>A <code>dashboard-grid</code> value saved in the browser is ignored.</p>
+<h3 class="anchor anchorTargetStickyNavbar_vJ4H" id="multiple-runs-page">Multiple Runs Page<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.21.0#multiple-runs-page" class="hash-link" aria-label="Direct link to Multiple Runs Page" title="Direct link to Multiple Runs Page" translate="no">​</a></h3>
+<p>The <a class="" href="https://ts-factory.github.io/bublik-release/user-guide/runs#multiple">Multiple</a> page, which reads several runs as
+one, got two fixes.</p>
+<p><strong>One row per test.</strong> With runs of different parts of a suite, every package
+after the first difference had a row for each run, and so did the suite's
+epilogue. A package or test is now one row that counts the results of all the
+runs, whatever its place in each of them. Runs of the same tests read as
+before.</p>
+<p><strong>Run tabs that fit.</strong> With many runs the tabs wrapped onto two lines and
+pushed the buttons off the page. The header now shows the tabs that fit and
+folds the rest into a menu:</p>
+<p><img decoding="async" loading="lazy" alt="Run tabs folded into a More Runs menu" src="https://ts-factory.github.io/bublik-release/assets/images/multiple-run-tabs-dab3a3aed04ba13a07ebbdf1ef13ef59.webp" width="2752" height="782" class="img_kwGz"></p>
+<ol>
+<li class=""><strong>Runs that fit</strong> keep their tabs. The selected run always has one.</li>
+<li class=""><strong>+N</strong> opens the rest.</li>
+<li class=""><strong>More Runs</strong> links to each hidden run.</li>
+</ol>
+<h3 class="anchor anchorTargetStickyNavbar_vJ4H" id="smaller-improvements">Smaller Improvements<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.21.0#smaller-improvements" class="hash-link" aria-label="Direct link to Smaller Improvements" title="Direct link to Smaller Improvements" translate="no">​</a></h3>
+<ul>
+<li class="">
+<p><strong>Runs table comments.</strong> A comment now opens over its chip, as on the run
+page, so its first line stays in place:</p>
+<p><img decoding="async" loading="lazy" alt="Run comment opened on the Runs table" src="https://ts-factory.github.io/bublik-release/assets/images/runs-comment-bfd310b15c67b343ea2d314343aaee32.webp" width="1656" height="726" class="img_kwGz"></p>
+<ol>
+<li class=""><strong>Opens over its chip</strong>, with the same header as on the run page.</li>
+<li class=""><strong>Edit</strong> the comment, or open the run.</li>
+<li class=""><strong>A closed comment</strong> sits on the row's top border.</li>
+</ol>
+</li>
+<li class="">
+<p><strong>Report.</strong> Records without a chart are as tall as their table, up to the
+old height, instead of leaving a gap below a short table:</p>
+<p><img decoding="async" loading="lazy" alt="Table-only report record" src="https://ts-factory.github.io/bublik-release/assets/images/report-table-c50c502a87a12d160067d0a804376d85.webp" width="3216" height="1444" class="img_kwGz"></p>
+</li>
+<li class="">
+<p><strong>Report record order.</strong> The records of a test arguments block follow the
+order of the <code>axis_y</code> items in the report config, then of the values in
+their lists. With <code>"type": ["rps", "latency"]</code>, RPS records come before
+latency ones. Existing reports may change their order to follow their
+configs.</p>
+</li>
+<li class="">
+<p><strong>Count badges.</strong> Counts on the run page and in Runs → Progress have
+equal-width digits, and a <code>0</code> lines up with the badges next to it. The
+Progress columns lead with their expected or unexpected icon.</p>
+</li>
+<li class="">
+<p><strong>Chat.</strong> The sidebar's <strong>Chat</strong> link reopens the thread you had open,
+instead of starting a new one.</p>
+</li>
+<li class="">
+<p><strong>Run page.</strong> <strong>Use as baseline</strong> shows whole on any result row under the
+pinned header, not only on the first one.</p>
+</li>
+<li class="">
+<p><strong>Import.</strong> A forced re-import of a run whose log has changed replaces the
+results, verdicts and errors that differ, instead of keeping the old ones
+next to the new. The run's counts are right again. Imports are also faster:
+only the expectations that changed are written.</p>
+</li>
+<li class="">
+<p><strong>REST API.</strong> Results can be filtered by classification category, and the
+grouped History rows list the issues of their results. A config <code>PATCH</code>
+repeating the current name is accepted, and one that fails validation no
+longer keeps the rename. An unknown test, project or comment in a test
+comment request gets a <code>404</code> instead of a <code>500</code>.</p>
+</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_vJ4H" id="admin-section">Admin Section<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.21.0#admin-section" class="hash-link" aria-label="Direct link to Admin Section" title="Direct link to Admin Section" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_vJ4H" id="backend-update">Backend Update<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.21.0#backend-update" class="hash-link" aria-label="Direct link to Backend Update" title="Direct link to Backend Update" translate="no">​</a></h3>
+<div class="theme-admonition theme-admonition-warning admonition_XaGX alert alert--warning"><div class="admonitionHeading_wjTz"><span class="admonitionIcon_jHo2"><svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8.893 1.5c-.183-.31-.52-.5-.887-.5s-.703.19-.886.5L.138 13.499a.98.98 0 0 0 0 1.001c.193.31.53.501.886.501h13.964c.367 0 .704-.19.877-.5a1.03 1.03 0 0 0 .01-1.002L8.893 1.5zm.133 11.497H6.987v-2.003h2.039v2.003zm0-3.004H6.987V5.987h2.039v4.006z"></path></svg></span>warning</div><div class="admonitionContent_wnH1"><p>Bublik now needs <strong>Python 3.11 or newer</strong>. Ubuntu 22.04, whose system Python is
+3.10, is no longer supported. <code>scripts/prepare_env</code> refuses an older Python.</p></div></div>
+<ol>
+<li class=""><code>cd bublik</code></li>
+<li class=""><code>git remote update</code></li>
+<li class=""><code>git checkout v2.21.0</code></li>
+<li class=""><code>./scripts/deploy --steps pip_requirements migrate_db run_services</code></li>
+</ol>
+<p>Step 4 builds the virtual environment anew with <code>python3</code>. If <code>python3</code> on the
+host is older than 3.11, install a newer Python and name it in
+<code>bublik/general.conf</code> before step 4:</p>
+<div class="language-bash codeBlockContainer_b6R5 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_he_m"><pre tabindex="0" class="prism-code language-bash codeBlock_p1Hz thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_iZdR"><div class="token-line" style="color:#393A34"><span class="token assign-left variable" style="color:#36acaa">ENV_PYTHON</span><span class="token operator" style="color:#393A34">=</span><span class="token string" style="color:#e3116c">"python3.12"</span><br></div></code></pre></div></div>
+<p>If the new environment fails to build, the previous one is put back.</p>
+<h3 class="anchor anchorTargetStickyNavbar_vJ4H" id="write-tools">Write Tools<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.21.0#write-tools" class="hash-link" aria-label="Direct link to Write Tools" title="Direct link to Write Tools" translate="no">​</a></h3>
+<p>The write and admin tools are <strong>on</strong> after the update. To keep the MCP
+server, the chat, or both to the read tools, set these options to <code>false</code>:</p>
+<table><thead><tr><th>Option</th><th>With any value but <code>1</code>, <code>true</code> or <code>yes</code></th></tr></thead><tbody><tr><td><code>MCP_WRITE_TOOLS_ENABLED</code></td><td>The MCP server has no write or admin tools, whoever calls</td></tr><tr><td><code>AI_CHAT_WRITE_TOOLS_ENABLED</code></td><td>The chat gets no write or admin tool</td></tr></tbody></table>
+<p>On a backend install, set them in <code>bublik/general.conf</code>, then apply them:</p>
+<div class="language-bash codeBlockContainer_b6R5 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_he_m"><pre tabindex="0" class="prism-code language-bash codeBlock_p1Hz thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_iZdR"><div class="token-line" style="color:#393A34"><span class="token plain">./scripts/deploy </span><span class="token parameter variable" style="color:#36acaa">--steps</span><span class="token plain"> django_settings run_services</span><br></div></code></pre></div></div>
+<p>On Docker, set them in <code>.env</code>, see
+<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.21.0#docker-instance-update" class="">Docker Instance Update</a>.</p>
+<h3 class="anchor anchorTargetStickyNavbar_vJ4H" id="frontend-update">Frontend Update<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.21.0#frontend-update" class="hash-link" aria-label="Direct link to Frontend Update" title="Direct link to Frontend Update" translate="no">​</a></h3>
+<ol>
+<li class="">Trigger the workflow in your frontend repository</li>
+<li class="">Synchronize the mirrors</li>
+<li class=""><code>cd bublik-ui</code></li>
+<li class=""><code>git remote update</code></li>
+<li class=""><code>git checkout v2.21.0</code></li>
+</ol>
+<h3 class="anchor anchorTargetStickyNavbar_vJ4H" id="documentation-update">Documentation Update<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.21.0#documentation-update" class="hash-link" aria-label="Direct link to Documentation Update" title="Direct link to Documentation Update" translate="no">​</a></h3>
+<ol>
+<li class="">Trigger the workflow in your frontend repository</li>
+<li class="">Synchronize the mirrors</li>
+<li class=""><code>cd bublik-docs</code></li>
+<li class=""><code>git remote update</code></li>
+<li class=""><code>git checkout v2.21.0</code></li>
+</ol>
+<h3 class="anchor anchorTargetStickyNavbar_vJ4H" id="docker-instance-update">Docker Instance Update<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.21.0#docker-instance-update" class="hash-link" aria-label="Direct link to Docker Instance Update" title="Direct link to Docker Instance Update" translate="no">​</a></h3>
+<div class="language-bash codeBlockContainer_b6R5 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_he_m"><pre tabindex="0" class="prism-code language-bash codeBlock_p1Hz thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_iZdR"><div class="token-line" style="color:#393A34"><span class="token comment" style="color:#999988;font-style:italic"># 1. Backup the current db</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">task backup:create</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain" style="display:inline-block"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain"></span><span class="token comment" style="color:#999988;font-style:italic"># 2. Update the image tag in the .env file</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain"></span><span class="token function" style="color:#d73a49">sed</span><span class="token plain"> </span><span class="token parameter variable" style="color:#36acaa">-i</span><span class="token plain"> </span><span class="token string" style="color:#e3116c">"s/^IMAGE_TAG=.*/IMAGE_TAG=2.21.0/"</span><span class="token plain"> .env</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain" style="display:inline-block"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain"></span><span class="token comment" style="color:#999988;font-style:italic"># 3. Pull the latest docker image</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">task pull</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain" style="display:inline-block"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain"></span><span class="token comment" style="color:#999988;font-style:italic"># 4. Start the docker container</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">task up</span><br></div></code></pre></div></div>
+<p>The chat and the MCP server get their <a href="https://ts-factory.github.io/bublik-release/blog/release-v2.21.0#write-tools" class="">write tools</a> with no
+change to <code>.env</code>. To keep them to the read tools, add either option or both to
+<code>.env</code> before step 4, or run <code>task up</code> again after adding them:</p>
+<div class="language-dotenv codeBlockContainer_b6R5 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_he_m"><pre tabindex="0" class="prism-code language-dotenv codeBlock_p1Hz thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_iZdR"><div class="token-line" style="color:#393A34"><span class="token plain"># The AI chat gets no write or admin tool</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">AI_CHAT_WRITE_TOOLS_ENABLED=False</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain"># The MCP server has no write or admin tools, whoever calls</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">MCP_WRITE_TOOLS_ENABLED=False</span><br></div></code></pre></div></div>
+<p>Any value but <code>1</code>, <code>true</code> or <code>yes</code> turns them off. They're also listed in
+<code>.env.example</code>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_vJ4H" id="changelog">Changelog<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.21.0#changelog" class="hash-link" aria-label="Direct link to Changelog" title="Direct link to Changelog" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_vJ4H" id="frontend">Frontend<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.21.0#frontend" class="hash-link" aria-label="Direct link to Frontend" title="Direct link to Frontend" translate="no">​</a></h3>
+<h4 class="anchor anchorTargetStickyNavbar_vJ4H" id="-new-feature">🚀 New Feature<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.21.0#-new-feature" class="hash-link" aria-label="Direct link to 🚀 New Feature" title="Direct link to 🚀 New Feature" translate="no">​</a></h4>
+<ul>
+<li class=""><strong>dashboard:</strong> make the grid layout permanent (<a href="https://github.com/ts-factory/bublik-ui/commit/facf8bc79a422eb7744ae3950911398d65c6f1a6" target="_blank" rel="noopener noreferrer" class="">facf8bc</a>)</li>
+<li class=""><strong>run:</strong> add a Duration column to the run stats table (<a href="https://github.com/ts-factory/bublik-ui/commit/0c1e026f88f0895c68d6d394bc6a1ab38fdafdb2" target="_blank" rel="noopener noreferrer" class="">0c1e026</a>)</li>
+<li class=""><strong>run:</strong> let preferences show durations as the session log does (<a href="https://github.com/ts-factory/bublik-ui/commit/8c84ed43069468ad481b95d3a1346cb7fea88352" target="_blank" rel="noopener noreferrer" class="">8c84ed4</a>)</li>
+<li class=""><strong>runs:</strong> show the run ID on each row and copy it on click (<a href="https://github.com/ts-factory/bublik-ui/commit/fa9133ec8f3d93fda84f742d5b26902913d791c6" target="_blank" rel="noopener noreferrer" class="">fa9133e</a>)</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_vJ4H" id="-bug-fix">🐛 Bug Fix<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.21.0#-bug-fix" class="hash-link" aria-label="Direct link to 🐛 Bug Fix" title="Direct link to 🐛 Bug Fix" translate="no">​</a></h4>
+<ul>
+<li class=""><strong>chat:</strong> reopen the last thread from the sidebar Chat link (<a href="https://github.com/ts-factory/bublik-ui/commit/91cb2d1672b62b2fca117c2d5bddc410878303f8" target="_blank" rel="noopener noreferrer" class="">91cb2d1</a>)</li>
+<li class=""><strong>measurements:</strong> show undefined measurement values (<a href="https://github.com/ts-factory/bublik-ui/commit/d76a5aa22c4e1f26e70c30692f670f3c3ebe62da" target="_blank" rel="noopener noreferrer" class="">d76a5aa</a>)</li>
+<li class=""><strong>report:</strong> fit table-only records to their table (<a href="https://github.com/ts-factory/bublik-ui/commit/473cbe9822bcdd000cd189bf4a5814c0a1340a5a" target="_blank" rel="noopener noreferrer" class="">473cbe9</a>)</li>
+<li class=""><strong>run-multiple:</strong> fold the run tabs that do not fit into a "+N" menu (<a href="https://github.com/ts-factory/bublik-ui/commit/4f0f57ad3278f5bbe55ed4af1a80b85861367ce9" target="_blank" rel="noopener noreferrer" class="">4f0f57a</a>)</li>
+<li class=""><strong>run-multiple:</strong> show the separator in the "+N" button (<a href="https://github.com/ts-factory/bublik-ui/commit/65292e0354224ce8a71bfefa2438a1ad17d40fb4" target="_blank" rel="noopener noreferrer" class="">65292e0</a>)</li>
+<li class=""><strong>run-multiple:</strong> title the "+N" menu "More Runs" (<a href="https://github.com/ts-factory/bublik-ui/commit/3f15b3d5764928c7f95ea1e59408a7b8aa2c0917" target="_blank" rel="noopener noreferrer" class="">3f15b3d</a>)</li>
+<li class=""><strong>run:</strong> draw a result row's baseline toggle over the pinned header (<a href="https://github.com/ts-factory/bublik-ui/commit/ee0fc2131943826cbf8223e92c2a667a23f9606f" target="_blank" rel="noopener noreferrer" class="">ee0fc21</a>)</li>
+<li class=""><strong>run:</strong> merge a test of several runs whatever its place in each run (<a href="https://github.com/ts-factory/bublik-ui/commit/66cc873dc826c5ded0e308e5954fc0ea0c965332" target="_blank" rel="noopener noreferrer" class="">66cc873</a>)</li>
+<li class=""><strong>runs:</strong> open the run comment over its chip, as the run page does (<a href="https://github.com/ts-factory/bublik-ui/commit/42c058ebf30ad4f23ee2edc6f6a3201361ce9bf0" target="_blank" rel="noopener noreferrer" class="">42c058e</a>)</li>
+<li class=""><strong>ui:</strong> give count badges tabular numbers on run, runs progress and dashboard (<a href="https://github.com/ts-factory/bublik-ui/commit/190933baf0033015249c68439ef7f3675091409e" target="_blank" rel="noopener noreferrer" class="">190933b</a>)</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_vJ4H" id="-build-system">👷‍ Build System<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.21.0#-build-system" class="hash-link" aria-label="Direct link to 👷‍ Build System" title="Direct link to 👷‍ Build System" translate="no">​</a></h4>
+<ul>
+<li class=""><strong>deps:</strong> bump TanStack Table to 8.21 (<a href="https://github.com/ts-factory/bublik-ui/commit/0edb251930294c65a0a10d5c428c1b019ed9edf5" target="_blank" rel="noopener noreferrer" class="">0edb251</a>)</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_vJ4H" id="-tests">✅ Tests<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.21.0#-tests" class="hash-link" aria-label="Direct link to ✅ Tests" title="Direct link to ✅ Tests" translate="no">​</a></h4>
+<ul>
+<li class=""><strong>e2e:</strong> cover merging a suite's own epilogue of several runs (<a href="https://github.com/ts-factory/bublik-ui/commit/c5a5c48a6faf7bd6def7b4b0d9d5a2960718d589" target="_blank" rel="noopener noreferrer" class="">c5a5c48</a>)</li>
+</ul>
+<hr>
+<h3 class="anchor anchorTargetStickyNavbar_vJ4H" id="backend">Backend<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.21.0#backend" class="hash-link" aria-label="Direct link to Backend" title="Direct link to Backend" translate="no">​</a></h3>
+<h4 class="anchor anchorTargetStickyNavbar_vJ4H" id="-new-feature-1">🚀 New Feature<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.21.0#-new-feature-1" class="hash-link" aria-label="Direct link to 🚀 New Feature" title="Direct link to 🚀 New Feature" translate="no">​</a></h4>
+<ul>
+<li class=""><strong>mcp:</strong> add write and admin tools (<a href="https://github.com/ts-factory/bublik/commit/ed90ad83023d09c5e8930c2784d85f9d3bdf4d95" target="_blank" rel="noopener noreferrer" class="">ed90ad8</a>)</li>
+<li class=""><strong>mcp:</strong> add classification write tools (<a href="https://github.com/ts-factory/bublik/commit/604bfc890ccea5815a43cc4913e868aea05cb950" target="_blank" rel="noopener noreferrer" class="">604bfc8</a>)</li>
+<li class=""><strong>mcp:</strong> add classification read tools (<a href="https://github.com/ts-factory/bublik/commit/84b6fb50b940d533a88b5e9e96f83bca30f23d56" target="_blank" rel="noopener noreferrer" class="">84b6fb5</a>)</li>
+<li class=""><strong>mcp:</strong> merge the read tools that overlap (<a href="https://github.com/ts-factory/bublik/commit/012335dd13bfe9574a5e4e7383f71db12974b489" target="_blank" rel="noopener noreferrer" class="">012335d</a>)</li>
+<li class=""><strong>mcp:</strong> list only the tools the caller may call (<a href="https://github.com/ts-factory/bublik/commit/721bf18de55777d8d7f8b095548fb281915862e3" target="_blank" rel="noopener noreferrer" class="">721bf18</a>)</li>
+<li class=""><strong>mcp:</strong> let a deployment keep the chat and the MCP server to the reads (<a href="https://github.com/ts-factory/bublik/commit/4ff9a878bf4fb11878855cb44f65806d7eebd531" target="_blank" rel="noopener noreferrer" class="">4ff9a87</a>)</li>
+<li class=""><strong>chat:</strong> let the assistant write as the logged-in user (<a href="https://github.com/ts-factory/bublik/commit/224e8d92bca5dc25976b3b13eeb2229bc46bb208" target="_blank" rel="noopener noreferrer" class="">224e8d9</a>)</li>
+<li class=""><strong>chat:</strong> keep a models.dev snapshot that can be synced (<a href="https://github.com/ts-factory/bublik/commit/89925effd8c4d6a8d6ae6eea7433aad2caa0988e" target="_blank" rel="noopener noreferrer" class="">89925ef</a>)</li>
+<li class=""><strong>result:</strong> filter results by classification category (<a href="https://github.com/ts-factory/bublik/commit/0c934e4ea7606eeca03c2d713c953b68bf79b09d" target="_blank" rel="noopener noreferrer" class="">0c934e4</a>)</li>
+<li class=""><strong>history:</strong> show the issues of the results in the grouped history (<a href="https://github.com/ts-factory/bublik/commit/f14093282d61d2961d859de1adce3caf6867d0e2" target="_blank" rel="noopener noreferrer" class="">f140932</a>)</li>
+<li class=""><strong>report:</strong> make it possible to set the order of measurement records (<a href="https://github.com/ts-factory/bublik/commit/b5a8592cfbd0e1914850a63966a5a7cf0a798a9f" target="_blank" rel="noopener noreferrer" class="">b5a8592</a>)</li>
+<li class=""><strong>run:</strong> make it possible to see what the run time was spent on (<a href="https://github.com/ts-factory/bublik/commit/adb7938fbb79ed09d7eeea7cd4fd9b7d36b3f807" target="_blank" rel="noopener noreferrer" class="">adb7938</a>)</li>
+<li class=""><strong>config:</strong> make it possible to show durations in the run stats table (<a href="https://github.com/ts-factory/bublik/commit/24504e398200c7c257eaf3bbe217b0cd59447cca" target="_blank" rel="noopener noreferrer" class="">24504e3</a>)</li>
+<li class=""><strong>mcp:</strong> show parameter descriptions in the log overview (<a href="https://github.com/ts-factory/bublik/commit/1c4c7acc9f911265fdb0fc13111844c951a308c2" target="_blank" rel="noopener noreferrer" class="">1c4c7ac</a>)</li>
+<li class=""><strong>mcp:</strong> show the declared scenario outline in the log overview (<a href="https://github.com/ts-factory/bublik/commit/fad5608488b7e41c2d1ea28dcdb9b324e8e7df39" target="_blank" rel="noopener noreferrer" class="">fad5608</a>)</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_vJ4H" id="-bug-fix-1">🐛 Bug Fix<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.21.0#-bug-fix-1" class="hash-link" aria-label="Direct link to 🐛 Bug Fix" title="Direct link to 🐛 Bug Fix" translate="no">​</a></h4>
+<ul>
+<li class=""><strong>mcp:</strong> name the depth column of the scenario log table (<a href="https://github.com/ts-factory/bublik/commit/e641fcae46502550971775fb2f0080e9ccadd4dd" target="_blank" rel="noopener noreferrer" class="">e641fca</a>)</li>
+<li class=""><strong>chat:</strong> send the tools without strict mode (<a href="https://github.com/ts-factory/bublik/commit/4e49ebe87b725aac35e2b3cc926726b7b13ee4bb" target="_blank" rel="noopener noreferrer" class="">4e49ebe</a>)</li>
+<li class=""><strong>config:</strong> let a PATCH repeat the name, undo the rename on a failure (<a href="https://github.com/ts-factory/bublik/commit/5a4a82f40488f758dda985d62753cac969e641b0" target="_blank" rel="noopener noreferrer" class="">5a4a82f</a>)</li>
+<li class=""><strong>run:</strong> hold the parameters in the details of a result as a list (<a href="https://github.com/ts-factory/bublik/commit/f99f368f547d16a76969d5ef2b9f9859cb15a2e7" target="_blank" rel="noopener noreferrer" class="">f99f368</a>)</li>
+<li class=""><strong>run:</strong> drop the run caches where the rules are applied by hand (<a href="https://github.com/ts-factory/bublik/commit/c595f64487f2c2f4c7d14d72754e9aa028cd342f" target="_blank" rel="noopener noreferrer" class="">c595f64</a>)</li>
+<li class=""><strong>run:</strong> start the categorization once the compromised mark is committed (<a href="https://github.com/ts-factory/bublik/commit/34ecb6bd8694be4647d7b556d82b4df918a9d461" target="_blank" rel="noopener noreferrer" class="">34ecb6b</a>)</li>
+<li class=""><strong>report:</strong> fix report tables failing on undefined measurement values (<a href="https://github.com/ts-factory/bublik/commit/f34a679ac68e23c0444540e7144d080e46a00bf4" target="_blank" rel="noopener noreferrer" class="">f34a679</a>)</li>
+<li class=""><strong>measurements:</strong> leave out line graph points with undefined X values (<a href="https://github.com/ts-factory/bublik/commit/83ae02f907f47e7f7fc64c4d4a9c130d0e4951be" target="_blank" rel="noopener noreferrer" class="">83ae02f</a>)</li>
+<li class=""><strong>importruns:</strong> fix import failure caused by undefined measurement values (<a href="https://github.com/ts-factory/bublik/commit/f36c204b7b15d755bf8e650cc0b88d53bdf23a5b" target="_blank" rel="noopener noreferrer" class="">f36c204</a>)</li>
+<li class=""><strong>importruns:</strong> fix run statistics after force import of a changed log (<a href="https://github.com/ts-factory/bublik/commit/71a009dac252a747476a89edfad2b31f8b63c0fa" target="_blank" rel="noopener noreferrer" class="">71a009d</a>)</li>
+<li class=""><strong>mcp:</strong> ignore unknown keys in the JSON log models (<a href="https://github.com/ts-factory/bublik/commit/3db5620c2d05b082429f04034fe40ab31032f18b" target="_blank" rel="noopener noreferrer" class="">3db5620</a>)</li>
+<li class=""><strong>mcp:</strong> show the measurement name in log lines (<a href="https://github.com/ts-factory/bublik/commit/b33e004150b7fc841cf70cfcbf7ba150342236fa" target="_blank" rel="noopener noreferrer" class="">b33e004</a>)</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_vJ4H" id="-performance">⚡ Performance<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.21.0#-performance" class="hash-link" aria-label="Direct link to ⚡ Performance" title="Direct link to ⚡ Performance" translate="no">​</a></h4>
+<ul>
+<li class=""><strong>importruns:</strong> improve performance by keeping expectations that have not changed (<a href="https://github.com/ts-factory/bublik/commit/56fa2196078ce4444eeb178e1bd8a7d6d7ce2619" target="_blank" rel="noopener noreferrer" class="">56fa219</a>)</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_vJ4H" id="️-code-refactoring">♻️ Code Refactoring<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.21.0#%EF%B8%8F-code-refactoring" class="hash-link" aria-label="Direct link to ♻️ Code Refactoring" title="Direct link to ♻️ Code Refactoring" translate="no">​</a></h4>
+<ul>
+<li class=""><strong>auth:</strong> tell whether an action is open without a request (<a href="https://github.com/ts-factory/bublik/commit/09a9a965b1044375e4fde93b55e6861ae2d44224" target="_blank" rel="noopener noreferrer" class="">09a9a96</a>)</li>
+<li class=""><strong>config:</strong> move config management into a service (<a href="https://github.com/ts-factory/bublik/commit/5c588b9a775377006fce59e7176bc5dea1c3e223" target="_blank" rel="noopener noreferrer" class="">5c588b9</a>)</li>
+<li class=""><strong>config:</strong> look the issue trackers up in one place (<a href="https://github.com/ts-factory/bublik/commit/275a85e24561514b25d49220bd3b4a32c53e02a7" target="_blank" rel="noopener noreferrer" class="">275a85e</a>)</li>
+<li class=""><strong>comment:</strong> move test comments into a service (<a href="https://github.com/ts-factory/bublik/commit/558d6f973d54a88fa636cd5b002cfd06c686460b" target="_blank" rel="noopener noreferrer" class="">558d6f9</a>)</li>
+<li class=""><strong>issue:</strong> move issues and rules into services (<a href="https://github.com/ts-factory/bublik/commit/38fcfbcfdc692b0e14941a942fde2ba1ed637ace" target="_blank" rel="noopener noreferrer" class="">38fcfbc</a>)</li>
+<li class=""><strong>result:</strong> move classifying results into the result service (<a href="https://github.com/ts-factory/bublik/commit/3ef963ecd0d49c0101062be1d20c25742684e14e" target="_blank" rel="noopener noreferrer" class="">3ef963e</a>)</li>
+<li class=""><strong>run:</strong> move the compromised mark and latest run date into RunService (<a href="https://github.com/ts-factory/bublik/commit/afa2afe8f5d64770a6e500896d71a27a7e70265a" target="_blank" rel="noopener noreferrer" class="">afa2afe</a>)</li>
+<li class=""><strong>data:</strong> stop reassigning self in the result queryset (<a href="https://github.com/ts-factory/bublik/commit/1476c1146378121b394ca8f4128093098dbfed90" target="_blank" rel="noopener noreferrer" class="">1476c11</a>)</li>
+<li class=""><strong>report:</strong> make the report code pass the complexity check (<a href="https://github.com/ts-factory/bublik/commit/0c3ec5de45a018b03b071c90af1b1403cacc8d03" target="_blank" rel="noopener noreferrer" class="">0c3ec5d</a>)</li>
+<li class=""><strong>mcp:</strong> build the overview header fields in one place (<a href="https://github.com/ts-factory/bublik/commit/a53027c9f4f2e5a7c33eb6d9b87a409fc39dd15a" target="_blank" rel="noopener noreferrer" class="">a53027c</a>)</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_vJ4H" id="-chores">📦 Chores<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.21.0#-chores" class="hash-link" aria-label="Direct link to 📦 Chores" title="Direct link to 📦 Chores" translate="no">​</a></h4>
+<ul>
+<li class=""><strong>deploy:</strong> require Python 3.11 or newer (<a href="https://github.com/ts-factory/bublik/commit/378fd51e919fd58ce420f5b2cd1e56e6ca96f04b" target="_blank" rel="noopener noreferrer" class="">378fd51</a>)</li>
+<li class=""><strong>requirements:</strong> update the chat and MCP packages (<a href="https://github.com/ts-factory/bublik/commit/eff362633667aec0b6a2e9a0c00d3dd60cfab7f6" target="_blank" rel="noopener noreferrer" class="">eff3626</a>)</li>
+<li class=""><strong>cleanup:</strong> end text files with a newline (<a href="https://github.com/ts-factory/bublik/commit/60b9ba232327e4bd10f59fdc82683c411d01062a" target="_blank" rel="noopener noreferrer" class="">60b9ba2</a>)</li>
+</ul>]]></content:encoded>
+            <category>release</category>
+        </item>
         <item>
             <title><![CDATA[Release v2.20.3]]></title>
             <link>https://ts-factory.github.io/bublik-release/blog/release-v2.20.3</link>
@@ -3341,80 +3709,6 @@ Improved project card display in config list view</p>
 <h4 class="anchor anchorTargetStickyNavbar_vJ4H" id="-cleanup">🧹 Cleanup<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.2.0#-cleanup" class="hash-link" aria-label="Direct link to 🧹 Cleanup" title="Direct link to 🧹 Cleanup" translate="no">​</a></h4>
 <ul>
 <li class=""><strong>run data:</strong> fix variable shadowing in metadata grouping (<a href="https://github.com/ts-factory/bublik/commit/68d92d17e6820367e8c3a37e2941622aeec8632f" target="_blank" rel="noopener noreferrer" class="">68d92d1</a>)</li>
-</ul>]]></content:encoded>
-            <category>release</category>
-        </item>
-        <item>
-            <title><![CDATA[Release v2.1.0]]></title>
-            <link>https://ts-factory.github.io/bublik-release/blog/release-v2.1.0</link>
-            <guid>https://ts-factory.github.io/bublik-release/blog/release-v2.1.0</guid>
-            <pubDate>Tue, 26 Aug 2025 00:00:00 GMT</pubDate>
-            <description><![CDATA[This is small incremental release mainly focused on fixing bugs and added new small feature]]></description>
-            <content:encoded><![CDATA[<p>This is small incremental release mainly focused on fixing bugs and added new small feature</p>
-<h2 class="anchor anchorTargetStickyNavbar_vJ4H" id="highlights">Highlights<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.1.0#highlights" class="hash-link" aria-label="Direct link to Highlights" title="Direct link to Highlights" translate="no">​</a></h2>
-<h3 class="anchor anchorTargetStickyNavbar_vJ4H" id="new-link-to-history">New Link To History<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.1.0#new-link-to-history" class="hash-link" aria-label="Direct link to New Link To History" title="Direct link to New Link To History" translate="no">​</a></h3>
-<p><img decoding="async" loading="lazy" alt="New History Link" src="https://ts-factory.github.io/bublik-release/assets/images/history-link-1-310f215d1b55769a83cd6fda9cfcd2aa.webp" width="3354" height="2076" class="img_kwGz"></p>
-<h2 class="anchor anchorTargetStickyNavbar_vJ4H" id="admin-section">Admin Section<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.1.0#admin-section" class="hash-link" aria-label="Direct link to Admin Section" title="Direct link to Admin Section" translate="no">​</a></h2>
-<h3 class="anchor anchorTargetStickyNavbar_vJ4H" id="backend-update">Backend Update<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.1.0#backend-update" class="hash-link" aria-label="Direct link to Backend Update" title="Direct link to Backend Update" translate="no">​</a></h3>
-<ol>
-<li class=""><code>cd bublik</code></li>
-<li class=""><code>git remote update</code></li>
-<li class=""><code>git checkout v2.1.0</code></li>
-<li class=""><code>./scripts/deploy --steps run_services</code></li>
-</ol>
-<h3 class="anchor anchorTargetStickyNavbar_vJ4H" id="frontend-update">Frontend Update<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.1.0#frontend-update" class="hash-link" aria-label="Direct link to Frontend Update" title="Direct link to Frontend Update" translate="no">​</a></h3>
-<ol>
-<li class="">Trigger the workflow in your frontend repository</li>
-<li class="">Synchronize the mirrors</li>
-<li class=""><code>cd bublik-ui</code></li>
-<li class=""><code>git remote update</code></li>
-<li class=""><code>git checkout v2.1.0</code></li>
-</ol>
-<h3 class="anchor anchorTargetStickyNavbar_vJ4H" id="documentation-update">Documentation Update<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.1.0#documentation-update" class="hash-link" aria-label="Direct link to Documentation Update" title="Direct link to Documentation Update" translate="no">​</a></h3>
-<ol>
-<li class="">Trigger the workflow in your frontend repository</li>
-<li class="">Synchronize the mirrors</li>
-<li class=""><code>cd bublik-docs</code></li>
-<li class=""><code>git remote update</code></li>
-<li class=""><code>git checkout v2.1.0</code></li>
-</ol>
-<h3 class="anchor anchorTargetStickyNavbar_vJ4H" id="docker-instance-update">Docker Instance Update<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.1.0#docker-instance-update" class="hash-link" aria-label="Direct link to Docker Instance Update" title="Direct link to Docker Instance Update" translate="no">​</a></h3>
-<ol>
-<li class=""><code>task backup:create</code></li>
-<li class=""><code>task pull</code></li>
-<li class=""><code>task up</code></li>
-</ol>
-<h2 class="anchor anchorTargetStickyNavbar_vJ4H" id="changelog">Changelog<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.1.0#changelog" class="hash-link" aria-label="Direct link to Changelog" title="Direct link to Changelog" translate="no">​</a></h2>
-<h3 class="anchor anchorTargetStickyNavbar_vJ4H" id="frontend">Frontend<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.1.0#frontend" class="hash-link" aria-label="Direct link to Frontend" title="Direct link to Frontend" translate="no">​</a></h3>
-<h4 class="anchor anchorTargetStickyNavbar_vJ4H" id="-new-feature">🚀 New Feature<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.1.0#-new-feature" class="hash-link" aria-label="Direct link to 🚀 New Feature" title="Direct link to 🚀 New Feature" translate="no">​</a></h4>
-<ul>
-<li class=""><strong>run:</strong> add link to history for test filtered by run id and test name (<a href="https://github.com/ts-factory/bublik-ui/commit/53d2c52fdd3cae8a77e2c195fc9b7ff080982a67" target="_blank" rel="noopener noreferrer" class="">53d2c52</a>), closes <a href="https://github.com/ts-factory/bublik-ui/issues/372" target="_blank" rel="noopener noreferrer" class="">#372</a></li>
-</ul>
-<h4 class="anchor anchorTargetStickyNavbar_vJ4H" id="-bug-fix">🐛 Bug Fix<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.1.0#-bug-fix" class="hash-link" aria-label="Direct link to 🐛 Bug Fix" title="Direct link to 🐛 Bug Fix" translate="no">​</a></h4>
-<ul>
-<li class=""><strong>config:</strong> [update-project-form] show meaningful validation errors (<a href="https://github.com/ts-factory/bublik-ui/commit/ea98698096c5a743a860ec0be83b0f5228121b70" target="_blank" rel="noopener noreferrer" class="">ea98698</a>), closes <a href="https://github.com/ts-factory/bublik-ui/issues/374" target="_blank" rel="noopener noreferrer" class="">#374</a></li>
-<li class=""><strong>config:</strong> make description field optional in config forms and API (<a href="https://github.com/ts-factory/bublik-ui/commit/cf653d9fa3ac07104daecf50f92df549186d0813" target="_blank" rel="noopener noreferrer" class="">cf653d9</a>), closes <a href="https://github.com/ts-factory/bublik-ui/issues/377" target="_blank" rel="noopener noreferrer" class="">#377</a></li>
-<li class=""><strong>run:</strong> reset <code>open</code> state for history search form on back navigation (<a href="https://github.com/ts-factory/bublik-ui/commit/7de1533b40ca875ccf9213b884c66a003914a4e6" target="_blank" rel="noopener noreferrer" class="">7de1533</a>), closes <a href="https://github.com/ts-factory/bublik-ui/issues/383" target="_blank" rel="noopener noreferrer" class="">#383</a></li>
-</ul>
-<h4 class="anchor anchorTargetStickyNavbar_vJ4H" id="-chores">📦 Chores<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.1.0#-chores" class="hash-link" aria-label="Direct link to 📦 Chores" title="Direct link to 📦 Chores" translate="no">​</a></h4>
-<ul>
-<li class=""><strong>projects:</strong> [config] update default project label (<a href="https://github.com/ts-factory/bublik-ui/commit/6b6adef40630ef500d99f90dcce81524c5bde66b" target="_blank" rel="noopener noreferrer" class="">6b6adef</a>), closes <a href="https://github.com/ts-factory/bublik-ui/issues/375" target="_blank" rel="noopener noreferrer" class="">#375</a></li>
-<li class=""><strong>run:</strong> remove forgotten <code>console.log</code> (<a href="https://github.com/ts-factory/bublik-ui/commit/71173e77acbb21ad33ec6a3f1c7c22d44f1f9268" target="_blank" rel="noopener noreferrer" class="">71173e7</a>)</li>
-</ul>
-<hr>
-<h3 class="anchor anchorTargetStickyNavbar_vJ4H" id="backend">Backend<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.1.0#backend" class="hash-link" aria-label="Direct link to Backend" title="Direct link to Backend" translate="no">​</a></h3>
-<h4 class="anchor anchorTargetStickyNavbar_vJ4H" id="-bug-fix-1">🐛 Bug Fix<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.1.0#-bug-fix-1" class="hash-link" aria-label="Direct link to 🐛 Bug Fix" title="Direct link to 🐛 Bug Fix" translate="no">​</a></h4>
-<ul>
-<li class=""><strong>auth:</strong> fix invalid refresh flow from early access token validation (<a href="https://github.com/ts-factory/bublik/commit/d84bd31a09bfca834e98a26a126ec94630dc7e34" target="_blank" rel="noopener noreferrer" class="">d84bd31</a>)</li>
-</ul>
-<h4 class="anchor anchorTargetStickyNavbar_vJ4H" id="-new-feature-1">🚀 New Feature<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.1.0#-new-feature-1" class="hash-link" aria-label="Direct link to 🚀 New Feature" title="Direct link to 🚀 New Feature" translate="no">​</a></h4>
-<ul>
-<li class=""><strong>history:</strong> add the ability to filter by run IDs (<a href="https://github.com/ts-factory/bublik/commit/e9ab083106d40ac73c4bba5374ee2429009baeb3" target="_blank" rel="noopener noreferrer" class="">e9ab083</a>), closes <a href="https://github.com/ts-factory/bublik/issues/195" target="_blank" rel="noopener noreferrer" class="">#195</a></li>
-</ul>
-<h4 class="anchor anchorTargetStickyNavbar_vJ4H" id="-cleanup">🧹 Cleanup<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.1.0#-cleanup" class="hash-link" aria-label="Direct link to 🧹 Cleanup" title="Direct link to 🧹 Cleanup" translate="no">​</a></h4>
-<ul>
-<li class=""><strong>history:</strong> fix variable shadowing in test results pagination (<a href="https://github.com/ts-factory/bublik/commit/0caf3eeba3b7b80075be2ed05ab4c99f3065c219" target="_blank" rel="noopener noreferrer" class="">0caf3ee</a>)</li>
-<li class=""><strong>auth:</strong> organize imports and exports as required by ruff (<a href="https://github.com/ts-factory/bublik/commit/07617dc039e772b5ef96a892b0718d14b7522b3b" target="_blank" rel="noopener noreferrer" class="">07617dc</a>)</li>
 </ul>]]></content:encoded>
             <category>release</category>
         </item>
