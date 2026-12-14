@@ -21,7 +21,7 @@ and tests. The run table gets a <strong>Duration</strong> column, the Runs table
 <h3 class="anchor anchorTargetStickyNavbar_vJ4H" id="whats-new">What's New<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.21.0#whats-new" class="hash-link" aria-label="Direct link to What's New" title="Direct link to What's New" translate="no">​</a></h3>
 <p><strong>Write Tools for Agents and the Chat</strong> <br>
 Ask an agent to classify a run's failures, follow an issue or comment on a run,
-and it does it as you.</p>
+and it does it as you. It's off until an administrator turns it on.</p>
 <p><strong>Duration Column</strong> <br>
 See how long each package and test took on the run page, and sort by it.</p>
 <p><strong>Run ID on the Runs Table</strong> <br>
@@ -64,6 +64,11 @@ read tools alone.</p>
 <h4 class="anchor anchorTargetStickyNavbar_vJ4H" id="how-to-get-write-access">How to Get Write Access<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.21.0#how-to-get-write-access" class="hash-link" aria-label="Direct link to How to Get Write Access" title="Direct link to How to Get Write Access" translate="no">​</a></h4>
 <ol>
 <li class="">
+<p><strong>Have the write tools turned on.</strong> They're off by default. An administrator
+turns them on for the MCP server, see <a href="https://ts-factory.github.io/bublik-release/blog/release-v2.21.0#backend-update" class="">Backend Update</a> or
+<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.21.0#docker-instance-update" class="">Docker Instance Update</a>.</p>
+</li>
+<li class="">
 <p><strong>Create an access token.</strong> Open <strong>Settings → Access Tokens</strong> from the
 account menu, click <strong>New token</strong> and copy it. It's shown only once. See
 <a class="" href="https://ts-factory.github.io/bublik-release/blog/release-v2.20.3#access-tokens">Access Tokens</a> in v2.20.3.</p>
@@ -95,12 +100,14 @@ when it lists <code>manage_test_comments</code>:</p>
 </li>
 </ol>
 <p>The <strong>chat assistant</strong> needs no token: it acts as the user signed in, with
-that user's permissions.</p>
+that user's permissions. Its write tools are turned on separately, see
+<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.21.0#backend-update" class="">Backend Update</a> or
+<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.21.0#docker-instance-update" class="">Docker Instance Update</a>.</p>
 <div class="theme-admonition theme-admonition-warning admonition_XaGX alert alert--warning"><div class="admonitionHeading_wjTz"><span class="admonitionIcon_jHo2"><svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8.893 1.5c-.183-.31-.52-.5-.887-.5s-.703.19-.886.5L.138 13.499a.98.98 0 0 0 0 1.001c.193.31.53.501.886.501h13.964c.367 0 .704-.19.877-.5a1.03 1.03 0 0 0 .01-1.002L8.893 1.5zm.133 11.497H6.987v-2.003h2.039v2.003zm0-3.004H6.987V5.987h2.039v4.006z"></path></svg></span>warning</div><div class="admonitionContent_wnH1"><p>The chat is told to ask before it removes or replaces anything, but that is an
 instruction, not a guard. Logs, comments and issue titles are text anyone may
-have written. An agent can do whatever your token can do, so give each client
-its own token and revoke it when it's no longer needed. Administrators can turn
-the write tools off, see <a href="https://ts-factory.github.io/bublik-release/blog/release-v2.21.0#write-tools" class="">Write Tools</a>.</p></div></div>
+have written, so the write tools are off until an administrator turns them on.
+An agent can do whatever your token can do, so give each client its own token
+and revoke it when it's no longer needed.</p></div></div>
 <h4 class="anchor anchorTargetStickyNavbar_vJ4H" id="renamed-and-removed-tools">Renamed and Removed Tools<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.21.0#renamed-and-removed-tools" class="hash-link" aria-label="Direct link to Renamed and Removed Tools" title="Direct link to Renamed and Removed Tools" translate="no">​</a></h4>
 <p>Eight read tools only differed from another by a default or by which half of
 an answer they returned. A client or prompt that names one of them has to
@@ -240,27 +247,26 @@ comment request gets a <code>404</code> instead of a <code>500</code>.</p>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_vJ4H" id="admin-section">Admin Section<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.21.0#admin-section" class="hash-link" aria-label="Direct link to Admin Section" title="Direct link to Admin Section" translate="no">​</a></h2>
 <h3 class="anchor anchorTargetStickyNavbar_vJ4H" id="backend-update">Backend Update<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.21.0#backend-update" class="hash-link" aria-label="Direct link to Backend Update" title="Direct link to Backend Update" translate="no">​</a></h3>
-<div class="theme-admonition theme-admonition-warning admonition_XaGX alert alert--warning"><div class="admonitionHeading_wjTz"><span class="admonitionIcon_jHo2"><svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8.893 1.5c-.183-.31-.52-.5-.887-.5s-.703.19-.886.5L.138 13.499a.98.98 0 0 0 0 1.001c.193.31.53.501.886.501h13.964c.367 0 .704-.19.877-.5a1.03 1.03 0 0 0 .01-1.002L8.893 1.5zm.133 11.497H6.987v-2.003h2.039v2.003zm0-3.004H6.987V5.987h2.039v4.006z"></path></svg></span>warning</div><div class="admonitionContent_wnH1"><p>Bublik now needs <strong>Python 3.11 or newer</strong>. Ubuntu 22.04, whose system Python is
-3.10, is no longer supported. <code>scripts/prepare_env</code> refuses an older Python.</p></div></div>
+<div class="theme-admonition theme-admonition-warning admonition_XaGX alert alert--warning"><div class="admonitionHeading_wjTz"><span class="admonitionIcon_jHo2"><svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8.893 1.5c-.183-.31-.52-.5-.887-.5s-.703.19-.886.5L.138 13.499a.98.98 0 0 0 0 1.001c.193.31.53.501.886.501h13.964c.367 0 .704-.19.877-.5a1.03 1.03 0 0 0 .01-1.002L8.893 1.5zm.133 11.497H6.987v-2.003h2.039v2.003zm0-3.004H6.987V5.987h2.039v4.006z"></path></svg></span>warning</div><div class="admonitionContent_wnH1"><p>v2.21.0 requires <strong>Python 3.11 or newer</strong>. The <code>pip_requirements</code> step builds
+the virtual environment with <code>python3</code> and stops with an error if it is older
+than 3.11, as on Ubuntu 22.04 (Python 3.10). On such a host, install Python
+3.11 or newer and name it in <code>bublik/general.conf</code> before updating, for
+example: <code>ENV_PYTHON="python3.12"</code></p></div></div>
 <ol>
 <li class=""><code>cd bublik</code></li>
 <li class=""><code>git remote update</code></li>
 <li class=""><code>git checkout v2.21.0</code></li>
-<li class=""><code>./scripts/deploy --steps pip_requirements migrate_db run_services</code></li>
+<li class=""><code>./scripts/deploy --steps general_conf pip_requirements django_settings migrate_db run_services</code></li>
 </ol>
-<p>Step 4 builds the virtual environment anew with <code>python3</code>. If <code>python3</code> on the
-host is older than 3.11, install a newer Python and name it in
-<code>bublik/general.conf</code> before step 4:</p>
-<div class="language-bash codeBlockContainer_b6R5 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_he_m"><pre tabindex="0" class="prism-code language-bash codeBlock_p1Hz thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_iZdR"><div class="token-line" style="color:#393A34"><span class="token assign-left variable" style="color:#36acaa">ENV_PYTHON</span><span class="token operator" style="color:#393A34">=</span><span class="token string" style="color:#e3116c">"python3.12"</span><br></div></code></pre></div></div>
-<p>If the new environment fails to build, the previous one is put back.</p>
-<h3 class="anchor anchorTargetStickyNavbar_vJ4H" id="write-tools">Write Tools<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.21.0#write-tools" class="hash-link" aria-label="Direct link to Write Tools" title="Direct link to Write Tools" translate="no">​</a></h3>
-<p>The write and admin tools are <strong>on</strong> after the update. To keep the MCP
-server, the chat, or both to the read tools, set these options to <code>false</code>:</p>
-<table><thead><tr><th>Option</th><th>With any value but <code>1</code>, <code>true</code> or <code>yes</code></th></tr></thead><tbody><tr><td><code>MCP_WRITE_TOOLS_ENABLED</code></td><td>The MCP server has no write or admin tools, whoever calls</td></tr><tr><td><code>AI_CHAT_WRITE_TOOLS_ENABLED</code></td><td>The chat gets no write or admin tool</td></tr></tbody></table>
-<p>On a backend install, set them in <code>bublik/general.conf</code>, then apply them:</p>
-<div class="language-bash codeBlockContainer_b6R5 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_he_m"><pre tabindex="0" class="prism-code language-bash codeBlock_p1Hz thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_iZdR"><div class="token-line" style="color:#393A34"><span class="token plain">./scripts/deploy </span><span class="token parameter variable" style="color:#36acaa">--steps</span><span class="token plain"> django_settings run_services</span><br></div></code></pre></div></div>
-<p>On Docker, set them in <code>.env</code>, see
-<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.21.0#docker-instance-update" class="">Docker Instance Update</a>.</p>
+<p>Changes to data by an AI agent are disabled by default. To enable them, follow
+these steps:</p>
+<ol>
+<li class="">Enable them in the configuration file <em>bublik/general.conf</em>:
+<code>AI_CHAT_WRITE_TOOLS_ENABLED="true"</code> for the AI chat,
+<code>MCP_WRITE_TOOLS_ENABLED="true"</code> for MCP clients</li>
+<li class="">Apply updated Django settings and restart services:
+<code>./scripts/deploy --steps django_settings run_services</code></li>
+</ol>
 <h3 class="anchor anchorTargetStickyNavbar_vJ4H" id="frontend-update">Frontend Update<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.21.0#frontend-update" class="hash-link" aria-label="Direct link to Frontend Update" title="Direct link to Frontend Update" translate="no">​</a></h3>
 <ol>
 <li class="">Trigger the workflow in your frontend repository</li>
@@ -279,12 +285,20 @@ server, the chat, or both to the read tools, set these options to <code>false</c
 </ol>
 <h3 class="anchor anchorTargetStickyNavbar_vJ4H" id="docker-instance-update">Docker Instance Update<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.21.0#docker-instance-update" class="hash-link" aria-label="Direct link to Docker Instance Update" title="Direct link to Docker Instance Update" translate="no">​</a></h3>
 <div class="language-bash codeBlockContainer_b6R5 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_he_m"><pre tabindex="0" class="prism-code language-bash codeBlock_p1Hz thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_iZdR"><div class="token-line" style="color:#393A34"><span class="token comment" style="color:#999988;font-style:italic"># 1. Backup the current db</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">task backup:create</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain" style="display:inline-block"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain"></span><span class="token comment" style="color:#999988;font-style:italic"># 2. Update the image tag in the .env file</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain"></span><span class="token function" style="color:#d73a49">sed</span><span class="token plain"> </span><span class="token parameter variable" style="color:#36acaa">-i</span><span class="token plain"> </span><span class="token string" style="color:#e3116c">"s/^IMAGE_TAG=.*/IMAGE_TAG=2.21.0/"</span><span class="token plain"> .env</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain" style="display:inline-block"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain"></span><span class="token comment" style="color:#999988;font-style:italic"># 3. Pull the latest docker image</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">task pull</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain" style="display:inline-block"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain"></span><span class="token comment" style="color:#999988;font-style:italic"># 4. Start the docker container</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">task up</span><br></div></code></pre></div></div>
-<p>The chat and the MCP server get their <a href="https://ts-factory.github.io/bublik-release/blog/release-v2.21.0#write-tools" class="">write tools</a> with no
-change to <code>.env</code>. To keep them to the read tools, add either option or both to
-<code>.env</code> before step 4, or run <code>task up</code> again after adding them:</p>
-<div class="language-dotenv codeBlockContainer_b6R5 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_he_m"><pre tabindex="0" class="prism-code language-dotenv codeBlock_p1Hz thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_iZdR"><div class="token-line" style="color:#393A34"><span class="token plain"># The AI chat gets no write or admin tool</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">AI_CHAT_WRITE_TOOLS_ENABLED=False</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain"># The MCP server has no write or admin tools, whoever calls</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">MCP_WRITE_TOOLS_ENABLED=False</span><br></div></code></pre></div></div>
-<p>Any value but <code>1</code>, <code>true</code> or <code>yes</code> turns them off. They're also listed in
-<code>.env.example</code>.</p>
+<p>Changes to data by an AI agent are disabled by default. To enable them, follow
+these steps:</p>
+<ol>
+<li class="">
+<p>Enable them in the <em>.env</em> file, before step 4 of the update:</p>
+<div class="language-dotenv codeBlockContainer_b6R5 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_he_m"><pre tabindex="0" class="prism-code language-dotenv codeBlock_p1Hz thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_iZdR"><div class="token-line" style="color:#393A34"><span class="token plain"># For the AI chat</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">AI_CHAT_WRITE_TOOLS_ENABLED=True</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain"># For MCP clients</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">MCP_WRITE_TOOLS_ENABLED=True</span><br></div></code></pre></div></div>
+</li>
+<li class="">
+<p>Start the docker container, or restart it if it's already running:
+<code>task up</code></p>
+</li>
+</ol>
+<p>Any value but <code>1</code>, <code>true</code> or <code>yes</code> keeps them disabled. Both options are
+listed in <code>.env.example</code>.</p>
 <h2 class="anchor anchorTargetStickyNavbar_vJ4H" id="changelog">Changelog<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.21.0#changelog" class="hash-link" aria-label="Direct link to Changelog" title="Direct link to Changelog" translate="no">​</a></h2>
 <h3 class="anchor anchorTargetStickyNavbar_vJ4H" id="frontend">Frontend<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.21.0#frontend" class="hash-link" aria-label="Direct link to Frontend" title="Direct link to Frontend" translate="no">​</a></h3>
 <h4 class="anchor anchorTargetStickyNavbar_vJ4H" id="-new-feature">🚀 New Feature<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.21.0#-new-feature" class="hash-link" aria-label="Direct link to 🚀 New Feature" title="Direct link to 🚀 New Feature" translate="no">​</a></h4>
@@ -325,6 +339,7 @@ change to <code>.env</code>. To keep them to the read tools, add either option o
 <li class=""><strong>mcp:</strong> merge the read tools that overlap (<a href="https://github.com/ts-factory/bublik/commit/012335dd13bfe9574a5e4e7383f71db12974b489" target="_blank" rel="noopener noreferrer" class="">012335d</a>)</li>
 <li class=""><strong>mcp:</strong> list only the tools the caller may call (<a href="https://github.com/ts-factory/bublik/commit/721bf18de55777d8d7f8b095548fb281915862e3" target="_blank" rel="noopener noreferrer" class="">721bf18</a>)</li>
 <li class=""><strong>mcp:</strong> let a deployment keep the chat and the MCP server to the reads (<a href="https://github.com/ts-factory/bublik/commit/4ff9a878bf4fb11878855cb44f65806d7eebd531" target="_blank" rel="noopener noreferrer" class="">4ff9a87</a>)</li>
+<li class=""><strong>mcp:</strong> keep the chat and the MCP server from changing data unless allowed (<a href="https://github.com/ts-factory/bublik/commit/a7d715a85cc8dc8c41a74656459cd6d444d2efc4" target="_blank" rel="noopener noreferrer" class="">a7d715a</a>)</li>
 <li class=""><strong>chat:</strong> let the assistant write as the logged-in user (<a href="https://github.com/ts-factory/bublik/commit/224e8d92bca5dc25976b3b13eeb2229bc46bb208" target="_blank" rel="noopener noreferrer" class="">224e8d9</a>)</li>
 <li class=""><strong>chat:</strong> keep a models.dev snapshot that can be synced (<a href="https://github.com/ts-factory/bublik/commit/89925effd8c4d6a8d6ae6eea7433aad2caa0988e" target="_blank" rel="noopener noreferrer" class="">89925ef</a>)</li>
 <li class=""><strong>result:</strong> filter results by classification category (<a href="https://github.com/ts-factory/bublik/commit/0c934e4ea7606eeca03c2d713c953b68bf79b09d" target="_blank" rel="noopener noreferrer" class="">0c934e4</a>)</li>
@@ -371,6 +386,7 @@ change to <code>.env</code>. To keep them to the read tools, add either option o
 <ul>
 <li class=""><strong>deploy:</strong> require Python 3.11 or newer (<a href="https://github.com/ts-factory/bublik/commit/378fd51e919fd58ce420f5b2cd1e56e6ca96f04b" target="_blank" rel="noopener noreferrer" class="">378fd51</a>)</li>
 <li class=""><strong>requirements:</strong> update the chat and MCP packages (<a href="https://github.com/ts-factory/bublik/commit/eff362633667aec0b6a2e9a0c00d3dd60cfab7f6" target="_blank" rel="noopener noreferrer" class="">eff3626</a>)</li>
+<li class=""><strong>requirements:</strong> update Django version to pick up bug fixes (<a href="https://github.com/ts-factory/bublik/commit/d537828be3b2cfa89c0055f205885c3dae5e0b3c" target="_blank" rel="noopener noreferrer" class="">d537828</a>)</li>
 <li class=""><strong>cleanup:</strong> end text files with a newline (<a href="https://github.com/ts-factory/bublik/commit/60b9ba232327e4bd10f59fdc82683c411d01062a" target="_blank" rel="noopener noreferrer" class="">60b9ba2</a>)</li>
 </ul>]]></content>
         <author>

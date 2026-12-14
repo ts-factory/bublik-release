@@ -8,7 +8,7 @@ and tests. The run table gets a **Duration** column, the Runs table shows each
 
 **Write Tools for Agents and the Chat** <br />
 Ask an agent to classify a run's failures, follow an issue or comment on a run,
-and it does it as you.
+and it does it as you. It's off until an administrator turns it on.
 
 **Duration Column** <br />
 See how long each package and test took on the run page, and sort by it.
@@ -70,10 +70,13 @@ read tools alone.
 
 #### How to Get Write Access
 
-1. **Create an access token.** Open **Settings → Access Tokens** from the
+1. **Have the write tools turned on.** They're off by default. An administrator
+   turns them on for the MCP server, see [Backend Update](#backend-update) or
+   [Docker Instance Update](#docker-instance-update).
+2. **Create an access token.** Open **Settings → Access Tokens** from the
    account menu, click **New token** and copy it. It's shown only once. See
    [Access Tokens](/blog/release-v2.20.3#access-tokens) in v2.20.3.
-2. **Give the token to your MCP client** as an `Authorization: Bearer` header.
+3. **Give the token to your MCP client** as an `Authorization: Bearer` header.
    The examples read it from a `BUBLIK_TOKEN` environment variable, so it
    stays out of your config files.
 
@@ -116,7 +119,7 @@ read tools alone.
 
    The **MCP client setup** block shown with a new token has the same
    snippets with your token and URL filled in.
-3. **Check your permissions.** Administrators may do everything. Other users
+4. **Check your permissions.** Administrators may do everything. Other users
    may classify and manage issues in a project only when its `per_conf` lists
    `manage_issues` in `NOT_PERMISSION_REQUIRED_ACTIONS`, and comment on tests
    when it lists `manage_test_comments`:
@@ -126,18 +129,20 @@ read tools alone.
    ```
 
    Ask an administrator if your project's config doesn't list them.
-4. **Restart the client** and ask it which Bublik tools it has. Tools such as
+5. **Restart the client** and ask it which Bublik tools it has. Tools such as
    `classify_results` or `edit_run_comment` should be among them.
 
 The **chat assistant** needs no token: it acts as the user signed in, with
-that user's permissions.
+that user's permissions. Its write tools are turned on separately, see
+[Backend Update](#backend-update) or
+[Docker Instance Update](#docker-instance-update).
 
 :::warning
 The chat is told to ask before it removes or replaces anything, but that is an
 instruction, not a guard. Logs, comments and issue titles are text anyone may
-have written. An agent can do whatever your token can do, so give each client
-its own token and revoke it when it's no longer needed. Administrators can turn
-the write tools off, see [Write Tools](#write-tools).
+have written, so the write tools are off until an administrator turns them on.
+An agent can do whatever your token can do, so give each client its own token
+and revoke it when it's no longer needed.
 :::
 
 #### Renamed and Removed Tools
@@ -300,43 +305,26 @@ folds the rest into a menu:
 ### Backend Update
 
 :::warning
-Bublik now needs **Python 3.11 or newer**. Ubuntu 22.04, whose system Python is
-3.10, is no longer supported. `scripts/prepare_env` refuses an older Python.
+v2.21.0 requires **Python 3.11 or newer**. The `pip_requirements` step builds
+the virtual environment with `python3` and stops with an error if it is older
+than 3.11, as on Ubuntu 22.04 (Python 3.10). On such a host, install Python
+3.11 or newer and name it in `bublik/general.conf` before updating, for
+example: `ENV_PYTHON="python3.12"`
 :::
 
 1. `cd bublik`
 2. `git remote update`
 3. `git checkout v2.21.0`
-4. `./scripts/deploy --steps pip_requirements migrate_db run_services`
+4. `./scripts/deploy --steps general_conf pip_requirements django_settings migrate_db run_services`
 
-Step 4 builds the virtual environment anew with `python3`. If `python3` on the
-host is older than 3.11, install a newer Python and name it in
-`bublik/general.conf` before step 4:
+Changes to data by an AI agent are disabled by default. To enable them, follow
+these steps:
 
-```bash
-ENV_PYTHON="python3.12"
-```
-
-If the new environment fails to build, the previous one is put back.
-
-### Write Tools
-
-The write and admin tools are **on** after the update. To keep the MCP
-server, the chat, or both to the read tools, set these options to `false`:
-
-| Option | With any value but `1`, `true` or `yes` |
-| --- | --- |
-| `MCP_WRITE_TOOLS_ENABLED` | The MCP server has no write or admin tools, whoever calls |
-| `AI_CHAT_WRITE_TOOLS_ENABLED` | The chat gets no write or admin tool |
-
-On a backend install, set them in `bublik/general.conf`, then apply them:
-
-```bash
-./scripts/deploy --steps django_settings run_services
-```
-
-On Docker, set them in `.env`, see
-[Docker Instance Update](#docker-instance-update).
+1. Enable them in the configuration file *bublik/general.conf*:
+   `AI_CHAT_WRITE_TOOLS_ENABLED="true"` for the AI chat,
+   `MCP_WRITE_TOOLS_ENABLED="true"` for MCP clients
+2. Apply updated Django settings and restart services:
+   `./scripts/deploy --steps django_settings run_services`
 
 ### Frontend Update
 
@@ -370,19 +358,23 @@ task pull
 task up
 ```
 
-The chat and the MCP server get their [write tools](#write-tools) with no
-change to `.env`. To keep them to the read tools, add either option or both to
-`.env` before step 4, or run `task up` again after adding them:
+Changes to data by an AI agent are disabled by default. To enable them, follow
+these steps:
 
-```dotenv
-# The AI chat gets no write or admin tool
-AI_CHAT_WRITE_TOOLS_ENABLED=False
-# The MCP server has no write or admin tools, whoever calls
-MCP_WRITE_TOOLS_ENABLED=False
-```
+1. Enable them in the *.env* file, before step 4 of the update:
 
-Any value but `1`, `true` or `yes` turns them off. They're also listed in
-`.env.example`.
+   ```dotenv
+   # For the AI chat
+   AI_CHAT_WRITE_TOOLS_ENABLED=True
+   # For MCP clients
+   MCP_WRITE_TOOLS_ENABLED=True
+   ```
+
+2. Start the docker container, or restart it if it's already running:
+   `task up`
+
+Any value but `1`, `true` or `yes` keeps them disabled. Both options are
+listed in `.env.example`.
 
 ## Changelog
 
@@ -428,6 +420,7 @@ Any value but `1`, `true` or `yes` turns them off. They're also listed in
 - **mcp:** merge the read tools that overlap ([012335d](https://github.com/ts-factory/bublik/commit/012335dd13bfe9574a5e4e7383f71db12974b489))
 - **mcp:** list only the tools the caller may call ([721bf18](https://github.com/ts-factory/bublik/commit/721bf18de55777d8d7f8b095548fb281915862e3))
 - **mcp:** let a deployment keep the chat and the MCP server to the reads ([4ff9a87](https://github.com/ts-factory/bublik/commit/4ff9a878bf4fb11878855cb44f65806d7eebd531))
+- **mcp:** keep the chat and the MCP server from changing data unless allowed ([a7d715a](https://github.com/ts-factory/bublik/commit/a7d715a85cc8dc8c41a74656459cd6d444d2efc4))
 - **chat:** let the assistant write as the logged-in user ([224e8d9](https://github.com/ts-factory/bublik/commit/224e8d92bca5dc25976b3b13eeb2229bc46bb208))
 - **chat:** keep a models.dev snapshot that can be synced ([89925ef](https://github.com/ts-factory/bublik/commit/89925effd8c4d6a8d6ae6eea7433aad2caa0988e))
 - **result:** filter results by classification category ([0c934e4](https://github.com/ts-factory/bublik/commit/0c934e4ea7606eeca03c2d713c953b68bf79b09d))
@@ -474,4 +467,5 @@ Any value but `1`, `true` or `yes` turns them off. They're also listed in
 
 - **deploy:** require Python 3.11 or newer ([378fd51](https://github.com/ts-factory/bublik/commit/378fd51e919fd58ce420f5b2cd1e56e6ca96f04b))
 - **requirements:** update the chat and MCP packages ([eff3626](https://github.com/ts-factory/bublik/commit/eff362633667aec0b6a2e9a0c00d3dd60cfab7f6))
+- **requirements:** update Django version to pick up bug fixes ([d537828](https://github.com/ts-factory/bublik/commit/d537828be3b2cfa89c0055f205885c3dae5e0b3c))
 - **cleanup:** end text files with a newline ([60b9ba2](https://github.com/ts-factory/bublik/commit/60b9ba232327e4bd10f59fdc82683c411d01062a))
