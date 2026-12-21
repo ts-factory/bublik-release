@@ -35,7 +35,7 @@ Please check back later for updates.
     - [1. Clone repo](#1-clone-repo)
     - [2. Install Dependencies](#2-install-dependencies)
     - [3. Build Docs](#3-build-docs)
-    - [4. You can find output at `./build`](#4-you-can-find-output-at-build)
+    - [4. You can find output at `./dist/bublik-docs.tar.gz`](#4-you-can-find-output-at-distbublik-docstargz)
 - [Backend Setup](#backend-setup)
   - [1. Clone the Backend Repository](#1-clone-the-backend-repository)
   - [2. Set Up Python Virtual Environment](#2-set-up-python-virtual-environment)
@@ -171,6 +171,12 @@ Please check back later for updates.
 
 ## UI Setup
 
+:::tip
+Every release carries the built UI and documentation, so neither has to be
+built on the server: see [Release Archives](./05-frontend/03-release-archives.md).
+The steps below build them from the sources.
+:::
+
 ### Prerequisites
 
 1. Install [`fnm`](https://github.com/Schniz/fnm)
@@ -198,7 +204,7 @@ pnpm install --frozen-lockfile
 Refer to [documentation for UI for more information](./05-frontend/01-build-ui.md)
 
 ```bash
-BASE_URL="/v2" nx run bublik:build --base="/v2" --sourcemap="true"
+nx run bublik:build --sourcemap="true"
 ```
 
 #### 4. You can find output at `dist/apps/bublik`
@@ -231,10 +237,10 @@ pnpm install --frozen-lockfile
 Refer to [documentation for UI for more information](./05-frontend/02-build-docs.md)
 
 ```bash
-BASE_URL="/docs/" URL="http://localhost" pnpm build
+./scripts/pack-release.sh v0.0.0
 ```
 
-#### 4. You can find output at `./build`
+#### 4. You can find output at `./dist/bublik-docs.tar.gz`
 
 ## Backend Setup
 
