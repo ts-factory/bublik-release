@@ -1,0 +1,321 @@
+---
+title: Release v2.22.0
+authors: [okt-limonikas, ol-nata]
+tags: [release]
+slug: release-v2.22.0
+---
+
+We're excited to announce Bublik v2.22.0! <br />
+Two runs can now be compared by their **performance reports**: every chart and
+table shows both runs and the change between them. A result can be
+**classified from its row**, issues say **which tracker a key is from**, and
+the Runs page gets **Select All** and, in Beta, **whole important tags**.
+
+### What's New
+
+**Report Comparison** <br />
+Open a report against an earlier run and see what changed, how much and where.
+
+**Classify from the Result Row** <br />
+Hover a failed result and classify it. The baseline is one toggle on the same
+row.
+
+**Issue Keys with Their Tracker** <br />
+A number shows the tracker it belongs to, and an issue without a bug key says
+so.
+
+**Select All Runs** <br />
+Pick every run on the page in one click.
+
+**Whole Important Tags (Beta)** <br />
+The Runs table keeps each important tag on one line on a narrow screen.
+
+**History Dates from the Legend** <br />
+Change the date range without opening the search form.
+
+**Exit TV Mode** <br />
+The dashboard's TV mode has a button to leave it.
+
+<!--truncate-->
+
+## Highlights
+
+### Report Comparison
+
+A [report](/user-guide/run#report) can be opened with a base run. It then
+shows what changed from that run to the one the report is opened for:
+
+![Summary of a report comparison](./img/report-compare-summary.webp)
+
+1. **Threshold.** A record counts as changed when a point differs by this much
+   or more: ±1%, ±2%, ±5% or ±10%.
+2. **Differences Only** hides the records that are the same in both runs.
+3. **Change Map.** One cell per record, coloured by its change. A dashed cell
+   is a record only one of the runs has.
+4. **Largest Changes.** Click a row to go to its record.
+
+**What Changed** counts the records compared, the ones that changed by the
+threshold or more, how many went up or down, and the ones only one run has.
+The table of contents carries the same marks.
+
+A change is coloured by its direction, not as good or bad: a report doesn't
+know whether a larger value is better.
+
+Every record shows both runs:
+
+![Record of a report comparison](./img/report-compare-record.webp)
+
+1. **Values** draws both runs, **Change, %** draws the difference.
+2. **The base run is dashed**, the target run is solid.
+3. **A cell** has the target value over the base one, and the change in
+   percent. A change of the threshold or more is highlighted.
+
+Hover a point of the chart and its table cell is highlighted, and the other
+way round. This works on a plain report too.
+
+What doesn't match is marked:
+
+- A series, a record or a test that only one of the runs has.
+- An argument that is constant in each run but differs between them, listed
+  per test.
+
+Tables with gain columns keep them in a comparison, with the change of the
+gain in percentage points and the same **Pair Gain Columns** button. Records
+can be added to the **Stacked** chart as on a report.
+
+#### How to Compare
+
+Open a report and click **Compare**:
+
+![Compare popover of a report](./img/report-compare-picker.webp)
+
+1. **Compare** opens the list of runs.
+2. **Search** the runs, or paste a run ID or a link to a run, report or log.
+3. **Suggested** is the latest earlier run that shares the most tags with the
+   open one. **Latest Runs** lists up to 50 runs of the project.
+
+Two runs selected on the Runs page can be compared too: the selection popover
+has **Compare reports**. The later run is compared with the earlier one.
+
+In a comparison, **Swap** counts the changes the other way round and **Stop
+Comparing** returns to the report. The base run, the threshold and
+**Differences Only** are kept in the URL, so a link opens the same comparison.
+
+The comparison is built in the browser from the reports of the two runs, so it
+works with runs imported before the update.
+
+:::note
+A test shown as charts only has no points for x values that are not numbers,
+as on a report.
+:::
+
+### Classify from the Result Row
+
+On the run page and the [Multiple](/user-guide/runs#multiple) page, hovering a
+result row shows two buttons on its top edge:
+
+![Buttons of a hovered result row](./img/result-row-trays.webp)
+
+1. **Use as baseline.** One button that changes in place to **Baseline**, with
+   **Matches dimmed** next to it. Nothing moves when you press it.
+2. **Classify** opens the [Classify](/user-guide/issues#classify) form for
+   this result alone. The row doesn't have to be selected. It shows on failed
+   and on classified results.
+
+### Issue Keys with Their Tracker
+
+An issue with no bug key was shown as `#1`. That is its Bublik ID, but it read
+as bug 1 of some tracker. Keys now say what they are:
+
+![Keys on the Issues table](./img/issue-keys.webp)
+
+1. **No key.** The issue has no bug key.
+2. **A key with no letters** shows its tracker: `E2E_BUGS/299264`, where it
+   read `299264`.
+3. **A key with letters** reads as before.
+
+Under a result, an issue with no key shows its title:
+
+![Issues under a result](./img/issue-stamps.webp)
+
+1. **The title** of an issue with no bug key, where it read the issue's ID, such as `#19`.
+2. **A bug key**, as before.
+
+A key that doesn't fit is cut in the tracker name, so its number stays whole.
+The Rules table, the issue picker and the issue header show keys the same way.
+
+The **New Issue** and **Classify** forms no longer make an issue without a key
+by accident:
+
+![Tracker and bug key in the issue form](./img/issue-form.webp)
+
+1. **Clear** empties the tracker.
+2. **A tracker with no bug key is refused.** Enter a key or clear the tracker.
+
+The tracker starts empty. The default one is filled in once you type a bug
+key.
+
+### Select All Runs
+
+The selection popover of the Runs page has **Select All**:
+
+![Select All in the runs selection popover](./img/runs-select-all.webp)
+
+1. **Select All** picks every run on the current page of the table. Press it
+   again to drop them.
+
+Runs picked before stay first, so they keep their sides in Compare. To pick
+more, go to the next page and press it again. A selection holds up to 200
+runs.
+
+Opening **Multiple** or **Compare** now folds the popover into its "N runs
+selected" pill, where it stayed open over the next page.
+
+### Whole Important Tags (Beta)
+
+On a narrow screen the Runs table squeezed **Important Tags** to a word per
+line:
+
+![Runs table with broken important tags](./img/runs-whole-tags-off.webp)
+
+1. **A tag broken** over two lines.
+
+Turn on **Runs: Whole Tags** in **Settings → Beta**:
+
+![Runs table with whole important tags](./img/runs-whole-tags-on.webp)
+
+1. **Each important tag** on one line, one tag per row of the cell.
+
+A long **Metadata** value wraps instead, so the room goes to **Tags**. A very
+long important tag still wraps. With the flag off the table is as before.
+
+### History Dates from the Legend
+
+The **Date** item of the History legend is a button:
+
+![Date range calendar opened from the History legend](./img/history-legend-date.webp)
+
+1. **Click the dates** to open the calendar.
+2. **Presets** from 1 Week to 1 Year.
+
+A range or a preset applies at once and returns to the first page. The other
+filters stay.
+
+### Exit TV Mode
+
+TV mode of the dashboard could only be left with `Esc`, which someone opening
+a shared TV link had no way to know:
+
+![Exit TV mode button](./img/dashboard-tv-exit.webp)
+
+1. **Exit TV mode** shows when TV mode opens and on any mouse move, click or
+   key press. It fades out after 3 seconds, so an unattended screen shows only
+   the dashboard.
+
+### Smaller Improvements
+
+- **Sidebar.** A long run number keeps its end in view, where the digits that
+  tell runs apart are. Hover to see it whole, click to copy it:
+
+  ![Run number in the sidebar](./img/sidebar-run-id.webp)
+
+  1. **Click to copy** the bare run ID.
+
+- **Runs table.** The run ID sits on the row's top border, level with the
+  comment.
+- **Meta filter.** Chips and suggestions stay on one line and end in `…` when
+  too long. Hover shows the whole value. A suggested revision is no longer
+  split into pieces, and the key hints under the list line up.
+- **Expectations.** An expectation of a rare result keeps its expected result
+  after the last such result is deleted or imported again with another status.
+  It used to disappear from the result.
+- **REST API.** The OpenAPI schema documents the dashboard and analytics
+  endpoints as they answer. `GET /api/v2/dashboard/<id>/` returns `404`
+  instead of `500`.
+
+## Admin Section
+
+### Backend Update
+
+1. `cd bublik`
+2. `git remote update`
+3. `git checkout v2.22.0`
+4. `./scripts/deploy --steps run_services`
+
+There are no database migrations and no new Python requirements in this
+release.
+
+### Frontend Update
+
+1. Trigger the workflow in your frontend repository
+2. Synchronize the mirrors
+3. `cd bublik-ui`
+4. `git remote update`
+5. `git checkout v2.22.0`
+
+### Documentation Update
+
+1. Trigger the workflow in your frontend repository
+2. Synchronize the mirrors
+3. `cd bublik-docs`
+4. `git remote update`
+5. `git checkout v2.22.0`
+
+### Docker Instance Update
+
+```bash
+# 1. Backup the current db
+task backup:create
+
+# 2. Update the image tag in the .env file
+sed -i "s/^IMAGE_TAG=.*/IMAGE_TAG=2.22.0/" .env
+
+# 3. Pull the latest docker image
+task pull
+
+# 4. Start the docker container
+task up
+```
+
+## Changelog
+
+### Frontend
+
+#### 🚀 New Feature
+
+* **report:** compare the reports of two runs ([#720](https://github.com/ts-factory/bublik-ui/pull/720))
+* **runs:** keep important tags whole, behind a Beta flag ([#712](https://github.com/ts-factory/bublik-ui/pull/712))
+* **result-table:** classify a result from its row's hover tray ([0c5d54b](https://github.com/ts-factory/bublik-ui/commit/0c5d54bf13f790abf638e681fc3be77627723879))
+* **result-table:** make the baseline one toggle chip over the parameters ([e68d5df](https://github.com/ts-factory/bublik-ui/commit/e68d5df579a2877e7e21f74e3908e9612e413f46))
+* **dashboard:** add an Exit TV mode button ([1cd4b86](https://github.com/ts-factory/bublik-ui/commit/1cd4b860bd58789dfc1e4f8e65c69c4d17d49a39))
+* **runs:** select all runs on the page ([c5be9b8](https://github.com/ts-factory/bublik-ui/commit/c5be9b8cd3ad38927d7c35e1b004df7d469f5933))
+* **history:** change dates from the legend ([e4ca831](https://github.com/ts-factory/bublik-ui/commit/e4ca8319adeb5df0b1fcf77f3ed7105cfc9b7c34))
+* **sidebar:** keep the end of a long run number in view, copy it with a click ([6e09b82](https://github.com/ts-factory/bublik-ui/commit/6e09b82e2794c43eafdee614098f9ab4ccd56c41))
+
+#### 🐛 Bug Fix
+
+* **issues:** say which tracker a key is from, and when there is none ([#719](https://github.com/ts-factory/bublik-ui/pull/719))
+* **runs:** fold the selection popover when opening Multiple or Compare ([36ecba8](https://github.com/ts-factory/bublik-ui/commit/36ecba8665d63be445b58c6dda889245773c3582))
+* **runs:** centre the run ID chip on the row's border, as the comment chip is ([dc94990](https://github.com/ts-factory/bublik-ui/commit/dc94990af916fbed130654464eae0913ab657c6e))
+* **meta-filter:** keep chips, suggestions and hints on one line ([ef67677](https://github.com/ts-factory/bublik-ui/commit/ef67677ee65ed0ce9f160d56a279703cf387886a))
+
+---
+
+### Backend
+
+#### 🐛 Bug Fix
+
+- **meta:** keep expectations from losing their expected results ([5163153](https://github.com/ts-factory/bublik/commit/5163153db897c7d87eb2ef01ac9d8efe055b36b7))
+
+#### ♻️ Code Refactoring
+
+- **dashboard:** prepare API module for independent evolution ([cff0d41](https://github.com/ts-factory/bublik/commit/cff0d4114001d45d504b682c8ed5c9f1e0374d34))
+- **dashboard:** introduce DTO-based service contracts ([96afe48](https://github.com/ts-factory/bublik/commit/96afe48dde43904332126a8de9b67eb57dbb5450))
+- **dashboard:** drop RetrieveModelMixin from DashboardViewSet ([e7d3f72](https://github.com/ts-factory/bublik/commit/e7d3f72ea345068b2cd7856b56b6d5a7ac119253))
+- **analytics:** prepare API module for independent evolution ([1caf348](https://github.com/ts-factory/bublik/commit/1caf348b8bd0d26ff3ec52731f49a89e6cf0e18d))
+- **analytics:** introduce DTO-based service contracts ([a4e8dd5](https://github.com/ts-factory/bublik/commit/a4e8dd546120f8e02828f9a7c849b00b681c2566))
+
+#### 📦 Chores
+
+- **dashboard:** align OpenAPI schemas with actual API responses ([3f6e055](https://github.com/ts-factory/bublik/commit/3f6e055b2dfe352050c8df32fcc1d4718f61f3eb))
+- **analytics:** align OpenAPI schema with actual API response ([3e490c9](https://github.com/ts-factory/bublik/commit/3e490c940562afec52b1704f7d391f328b3542f8))
