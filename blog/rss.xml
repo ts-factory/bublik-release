@@ -4,10 +4,299 @@
         <title>Bublik Blog</title>
         <link>https://ts-factory.github.io/bublik-release/blog</link>
         <description>Bublik Blog</description>
-        <lastBuildDate>Fri, 11 Dec 2026 00:00:00 GMT</lastBuildDate>
+        <lastBuildDate>Fri, 25 Dec 2026 00:00:00 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <language>en</language>
+        <item>
+            <title><![CDATA[Release v2.22.0]]></title>
+            <link>https://ts-factory.github.io/bublik-release/blog/release-v2.22.0</link>
+            <guid>https://ts-factory.github.io/bublik-release/blog/release-v2.22.0</guid>
+            <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[We're excited to announce Bublik v2.22.0!]]></description>
+            <content:encoded><![CDATA[<p>We're excited to announce Bublik v2.22.0! <br>
+The run table gets an <strong>Untriaged</strong> column, the dashboard, runs and history
+pages <strong>load several times faster</strong>, and a result can be <strong>classified from its
+row</strong>. The Runs page gets <strong>Select All</strong> and, in Beta, <strong>whole important
+tags</strong>.</p>
+<h3 class="anchor anchorTargetStickyNavbar_vJ4H" id="whats-new">What's New<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.22.0#whats-new" class="hash-link" aria-label="Direct link to What's New" title="Direct link to What's New" translate="no">​</a></h3>
+<p><strong>Untriaged Column</strong> <br>
+See how many unexpected results of each test nobody has classified yet.</p>
+<p><strong>Faster Dashboard, Runs and History</strong> <br>
+The dashboard and history load more than 3 times faster, the Runs page more
+than 4 times.</p>
+<p><strong>Classify from the Result Row</strong> <br>
+Hover a failed result and classify it. The baseline is one toggle on the same
+row.</p>
+<p><strong>Select All Runs</strong> <br>
+Pick every run on the page in one click.</p>
+<p><strong>Whole Important Tags (Beta)</strong> <br>
+The Runs table keeps each important tag on one line on a narrow screen.</p>
+<p><strong>History Dates from the Legend</strong> <br>
+Change the date range without opening the search form.</p>
+<p><strong>Exit TV Mode</strong> <br>
+The dashboard's TV mode has a button to leave it.</p>
+<h2 class="anchor anchorTargetStickyNavbar_vJ4H" id="highlights">Highlights<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.22.0#highlights" class="hash-link" aria-label="Direct link to Highlights" title="Direct link to Highlights" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_vJ4H" id="untriaged-column">Untriaged Column<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.22.0#untriaged-column" class="hash-link" aria-label="Direct link to Untriaged Column" title="Direct link to Untriaged Column" translate="no">​</a></h3>
+<p>The run page showed how many results of each test were unexpected, but not how
+many of them nobody has classified yet. The run table now has a column for
+that:</p>
+<p><img decoding="async" loading="lazy" alt="Untriaged column of the run table" src="https://ts-factory.github.io/bublik-release/assets/images/untriaged-column-5b669e8bd077567172d3a309f4dc3980.webp" width="3216" height="1440" class="img_kwGz"></p>
+<ol>
+<li class=""><strong>Untriaged.</strong> For each test and package, the unexpected results with no
+classification.</li>
+<li class=""><strong>A package's count</strong> keeps the tests that have such results.</li>
+<li class=""><strong>A test's count</strong> opens exactly those results. <code>Ctrl</code>-click, or <strong>Expand
+results</strong> on the root, opens them all.</li>
+</ol>
+<p>Classifying a result takes it out of the count. The count is there for runs
+imported before the update too, with no reimport.</p>
+<p>The column is hidden until you pick it:</p>
+<p><img decoding="async" loading="lazy" alt="Untriaged in the Columns menu" src="https://ts-factory.github.io/bublik-release/assets/images/untriaged-columns-menu-f974718ab11c90fb6eed6b29053b5ade.webp" width="1532" height="1046" class="img_kwGz"></p>
+<ol>
+<li class="">Open <strong>Columns</strong>.</li>
+<li class="">Pick <strong>Untriaged</strong>. It comes after <strong>Abnormal</strong>.</li>
+</ol>
+<p>A project can show it by default: see the <a href="https://ts-factory.github.io/bublik-release/blog/release-v2.22.0#backend-update" class="">Admin Section</a>.</p>
+<h3 class="anchor anchorTargetStickyNavbar_vJ4H" id="faster-dashboard-runs-and-history">Faster Dashboard, Runs and History<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.22.0#faster-dashboard-runs-and-history" class="hash-link" aria-label="Direct link to Faster Dashboard, Runs and History" title="Direct link to Faster Dashboard, Runs and History" translate="no">​</a></h3>
+<p>Building the dashboard took about a dozen database queries for each run of the
+day. The Runs page and the run details got the same data the same way. This
+data is now got for all runs at once, so the number of queries hardly depends
+on the number of runs.</p>
+<p>Measured on an instance with 20.5M results, on a day with 28 runs:</p>
+<table><thead><tr><th>Page</th><th>Before</th><th>Now</th></tr></thead><tbody><tr><td>Dashboard, 28 runs</td><td>3950 ms</td><td>1095 ms</td></tr><tr><td>Dashboard, statistics not cached</td><td>11.1 s</td><td>1.9 s</td></tr><tr><td>Runs page, 24 runs</td><td>1611 ms</td><td>358 ms</td></tr><tr><td>Runs page, statistics not cached</td><td>7513 ms</td><td>806 ms</td></tr><tr><td>History page, 25 results</td><td>3027 ms</td><td>877 ms</td></tr></tbody></table>
+<p>The pages show the same data as before.</p>
+<h3 class="anchor anchorTargetStickyNavbar_vJ4H" id="classify-from-the-result-row">Classify from the Result Row<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.22.0#classify-from-the-result-row" class="hash-link" aria-label="Direct link to Classify from the Result Row" title="Direct link to Classify from the Result Row" translate="no">​</a></h3>
+<p>On the run page and the <a class="" href="https://ts-factory.github.io/bublik-release/user-guide/runs#multiple">Multiple</a> page, hovering a
+result row shows two buttons on its top edge:</p>
+<p><img decoding="async" loading="lazy" alt="Buttons of a hovered result row" src="https://ts-factory.github.io/bublik-release/assets/images/result-row-trays-91d553bca0d8aa810afb4ed489457a33.webp" width="3096" height="592" class="img_kwGz"></p>
+<ol>
+<li class=""><strong>Use as baseline.</strong> One button that changes in place to <strong>Baseline</strong>, with
+<strong>Matches dimmed</strong> next to it. Nothing moves when you press it.</li>
+<li class=""><strong>Classify</strong> opens the <a class="" href="https://ts-factory.github.io/bublik-release/user-guide/issues#classify">Classify</a> form for
+this result alone. The row doesn't have to be selected. It shows on failed
+and on classified results.</li>
+</ol>
+<h3 class="anchor anchorTargetStickyNavbar_vJ4H" id="select-all-runs">Select All Runs<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.22.0#select-all-runs" class="hash-link" aria-label="Direct link to Select All Runs" title="Direct link to Select All Runs" translate="no">​</a></h3>
+<p>The selection popover of the Runs page has <strong>Select All</strong>:</p>
+<p><img decoding="async" loading="lazy" alt="Select All in the runs selection popover" src="https://ts-factory.github.io/bublik-release/assets/images/runs-select-all-cb09bf793f058869d2e3b803b3a2cc8e.webp" width="1404" height="1232" class="img_kwGz"></p>
+<ol>
+<li class=""><strong>Select All</strong> picks every run on the current page of the table. Press it
+again to drop them.</li>
+</ol>
+<p>Runs picked before stay first, so they keep their sides in Compare. To pick
+more, go to the next page and press it again. A selection holds up to 200
+runs.</p>
+<p>Opening <strong>Multiple</strong> or <strong>Compare</strong> now folds the popover into its "N runs
+selected" pill, where it stayed open over the next page.</p>
+<h3 class="anchor anchorTargetStickyNavbar_vJ4H" id="whole-important-tags-beta">Whole Important Tags (Beta)<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.22.0#whole-important-tags-beta" class="hash-link" aria-label="Direct link to Whole Important Tags (Beta)" title="Direct link to Whole Important Tags (Beta)" translate="no">​</a></h3>
+<p>On a narrow screen the Runs table squeezed <strong>Important Tags</strong> to a word per
+line:</p>
+<p><img decoding="async" loading="lazy" alt="Runs table with broken important tags" src="https://ts-factory.github.io/bublik-release/assets/images/runs-whole-tags-off-f877aa92f121baa1bf6ad2a0bff4ec56.webp" width="2228" height="1120" class="img_kwGz"></p>
+<ol>
+<li class=""><strong>A tag broken</strong> over two lines.</li>
+</ol>
+<p>Turn on <strong>Runs: Whole Tags</strong> in <strong>Settings → Beta</strong>:</p>
+<p><img decoding="async" loading="lazy" alt="Runs table with whole important tags" src="https://ts-factory.github.io/bublik-release/assets/images/runs-whole-tags-on-b4044c6a7c61c2baa5ad4dd409380591.webp" width="2228" height="1120" class="img_kwGz"></p>
+<ol>
+<li class=""><strong>Each important tag</strong> on one line, one tag per row of the cell.</li>
+</ol>
+<p>A long <strong>Metadata</strong> value wraps instead, so the room goes to <strong>Tags</strong>. A very
+long important tag still wraps. With the flag off the table is as before.</p>
+<h3 class="anchor anchorTargetStickyNavbar_vJ4H" id="history-dates-from-the-legend">History Dates from the Legend<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.22.0#history-dates-from-the-legend" class="hash-link" aria-label="Direct link to History Dates from the Legend" title="Direct link to History Dates from the Legend" translate="no">​</a></h3>
+<p>The <strong>Date</strong> item of the History legend is a button:</p>
+<p><img decoding="async" loading="lazy" alt="Date range calendar opened from the History legend" src="https://ts-factory.github.io/bublik-release/assets/images/history-legend-date-8a257561e25f04fb0d08e2e71b74a5ac.webp" width="1736" height="966" class="img_kwGz"></p>
+<ol>
+<li class=""><strong>Click the dates</strong> to open the calendar.</li>
+<li class=""><strong>Presets</strong> from 1 Week to 1 Year.</li>
+</ol>
+<p>A range or a preset applies at once and returns to the first page. The other
+filters stay.</p>
+<h3 class="anchor anchorTargetStickyNavbar_vJ4H" id="exit-tv-mode">Exit TV Mode<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.22.0#exit-tv-mode" class="hash-link" aria-label="Direct link to Exit TV Mode" title="Direct link to Exit TV Mode" translate="no">​</a></h3>
+<p>TV mode of the dashboard could only be left with <code>Esc</code>, which someone opening
+a shared TV link had no way to know:</p>
+<p><img decoding="async" loading="lazy" alt="Exit TV mode button" src="https://ts-factory.github.io/bublik-release/assets/images/dashboard-tv-exit-7def8fccd781b05c242388ad4f67c3e3.webp" width="3360" height="680" class="img_kwGz"></p>
+<ol>
+<li class=""><strong>Exit TV mode</strong> shows when TV mode opens and on any mouse move, click or
+key press. It fades out after 3 seconds, so an unattended screen shows only
+the dashboard.</li>
+</ol>
+<h3 class="anchor anchorTargetStickyNavbar_vJ4H" id="smaller-improvements">Smaller Improvements<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.22.0#smaller-improvements" class="hash-link" aria-label="Direct link to Smaller Improvements" title="Direct link to Smaller Improvements" translate="no">​</a></h3>
+<ul>
+<li class="">
+<p><strong>Run table.</strong> <strong>Reset</strong> keeps the columns picked in the <strong>Columns</strong> menu
+and their order. It collapses the rows and clears the sorting and the
+filters. <code>Ctrl</code>-click on a package's count opens the results of only the
+tests counted in that column, where it opened them for every test of the
+package.</p>
+</li>
+<li class="">
+<p><strong>Sidebar.</strong> A long run number keeps its end in view, where the digits that
+tell runs apart are. Hover to see it whole, click to copy it:</p>
+<p><img decoding="async" loading="lazy" alt="Run number in the sidebar" src="https://ts-factory.github.io/bublik-release/assets/images/sidebar-run-id-c0b69cb3b4ceaa4c08d072a784eb43be.webp" width="940" height="300" class="img_kwGz"></p>
+<ol>
+<li class=""><strong>Click to copy</strong> the bare run ID.</li>
+</ol>
+</li>
+<li class="">
+<p><strong>Issue pages.</strong> The rules and results pages of an issue show its number,
+which is the only name of an issue with no bug key:</p>
+<p><img decoding="async" loading="lazy" alt="Issue number in the header of an issue" src="https://ts-factory.github.io/bublik-release/assets/images/issue-number-75c68320598bc8e98370e49445b699cf.webp" width="2656" height="426" class="img_kwGz"></p>
+<ol>
+<li class=""><strong>The number</strong> follows the title. The tab title starts with it.</li>
+</ol>
+</li>
+<li class="">
+<p><strong>Log.</strong> The objective of a test is rendered as Markdown, as parameter
+descriptions and scenario steps are:</p>
+<p><img decoding="async" loading="lazy" alt="Objective of a test on the log page" src="https://ts-factory.github.io/bublik-release/assets/images/log-objective-ad0c4f53d5e6bc32d070deaffc69bb86.webp" width="2080" height="526" class="img_kwGz"></p>
+<ol>
+<li class=""><strong>Lists, code and emphasis</strong> show as written. Click to copy the source
+text.</li>
+</ol>
+<p>The objective comes from the server, so line breaks and non-ASCII characters
+are right for runs already imported too.</p>
+</li>
+<li class="">
+<p><strong>Verdicts.</strong> The verdicts of a result are listed in the order of the log.
+The order could differ after a reimport.</p>
+</li>
+<li class="">
+<p><strong>Dashboard.</strong> A day that is still loading shows the loading skeleton, where
+it read "No data". A cell with several values lists them in the order they
+were added to the run. A live run that lost its import context is shown with
+its error, not as running.</p>
+</li>
+<li class="">
+<p><strong>Runs table.</strong> The run ID sits on the row's top border, level with the
+comment.</p>
+</li>
+<li class="">
+<p><strong>Meta filter.</strong> Chips and suggestions stay on one line and end in <code>…</code> when
+too long. Hover shows the whole value. A suggested revision is no longer
+split into pieces, and the key hints under the list line up.</p>
+</li>
+<li class="">
+<p><strong>Expectations.</strong> An expectation of a rare result keeps its expected result
+after the last such result is deleted or imported again with another status.
+It used to disappear from the result.</p>
+</li>
+<li class="">
+<p><strong>Configs.</strong> Reformatting keeps the active version of a config when it
+becomes the same as another version. The active one used to be deleted, and
+the project could get other settings.</p>
+</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_vJ4H" id="admin-section">Admin Section<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.22.0#admin-section" class="hash-link" aria-label="Direct link to Admin Section" title="Direct link to Admin Section" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_vJ4H" id="backend-update">Backend Update<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.22.0#backend-update" class="hash-link" aria-label="Direct link to Backend Update" title="Direct link to Backend Update" translate="no">​</a></h3>
+<ol>
+<li class=""><code>cd bublik</code></li>
+<li class=""><code>git remote update</code></li>
+<li class=""><code>git checkout v2.22.0</code></li>
+<li class=""><code>./scripts/deploy --steps per_project_conf run_services</code></li>
+</ol>
+<p>The <code>per_project_conf</code> step drops the removed <code>FILES_TO_GENERATE_METADATA</code>
+setting from the main project configs. There are no database migrations and no
+new Python requirements in this release.</p>
+<p>To show the <strong>Untriaged</strong> column by default, add <code>untriaged</code> to
+<code>RUN_STATS_COLUMNS_DEFAULT</code> in the main config of the project.</p>
+<div class="theme-admonition theme-admonition-note admonition_XaGX alert alert--secondary"><div class="admonitionHeading_wjTz"><span class="admonitionIcon_jHo2"><svg viewBox="0 0 14 16"><path fill-rule="evenodd" d="M6.3 5.69a.942.942 0 0 1-.28-.7c0-.28.09-.52.28-.7.19-.18.42-.28.7-.28.28 0 .52.09.7.28.18.19.28.42.28.7 0 .28-.09.52-.28.7a1 1 0 0 1-.7.3c-.28 0-.52-.11-.7-.3zM8 7.99c-.02-.25-.11-.48-.31-.69-.2-.19-.42-.3-.69-.31H6c-.27.02-.48.13-.69.31-.2.2-.3.44-.31.69h1v3c.02.27.11.5.31.69.2.2.42.31.69.31h1c.27 0 .48-.11.69-.31.2-.19.3-.42.31-.69H8V7.98v.01zM7 2.3c-3.14 0-5.7 2.54-5.7 5.68 0 3.14 2.56 5.7 5.7 5.7s5.7-2.55 5.7-5.7c0-3.15-2.56-5.69-5.7-5.69v.01zM7 .98c3.86 0 7 3.14 7 7s-3.14 7-7 7-7-3.12-7-7 3.14-7 7-7z"></path></svg></span>note</div><div class="admonitionContent_wnH1"><p>After the update, the cached statistics of every run that was opened hold the
+new <code>untriaged</code> count, and v2.21.0 fails on them. Before going back to
+v2.21.0, delete the <code>stats</code> and <code>stats_reqs</code> caches of those runs:
+<code>python manage.py run_cache delete -d stats -d stats_reqs</code>, with the runs
+given by <code>-f</code>, <code>-t</code> or <code>-i</code>.</p></div></div>
+<h3 class="anchor anchorTargetStickyNavbar_vJ4H" id="frontend-update">Frontend Update<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.22.0#frontend-update" class="hash-link" aria-label="Direct link to Frontend Update" title="Direct link to Frontend Update" translate="no">​</a></h3>
+<ol>
+<li class="">Trigger the workflow in your frontend repository</li>
+<li class="">Synchronize the mirrors</li>
+<li class=""><code>cd bublik-ui</code></li>
+<li class=""><code>git remote update</code></li>
+<li class=""><code>git checkout v2.22.0</code></li>
+</ol>
+<h3 class="anchor anchorTargetStickyNavbar_vJ4H" id="documentation-update">Documentation Update<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.22.0#documentation-update" class="hash-link" aria-label="Direct link to Documentation Update" title="Direct link to Documentation Update" translate="no">​</a></h3>
+<ol>
+<li class="">Trigger the workflow in your frontend repository</li>
+<li class="">Synchronize the mirrors</li>
+<li class=""><code>cd bublik-docs</code></li>
+<li class=""><code>git remote update</code></li>
+<li class=""><code>git checkout v2.22.0</code></li>
+</ol>
+<h3 class="anchor anchorTargetStickyNavbar_vJ4H" id="docker-instance-update">Docker Instance Update<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.22.0#docker-instance-update" class="hash-link" aria-label="Direct link to Docker Instance Update" title="Direct link to Docker Instance Update" translate="no">​</a></h3>
+<div class="language-bash codeBlockContainer_b6R5 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_he_m"><pre tabindex="0" class="prism-code language-bash codeBlock_p1Hz thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_iZdR"><div class="token-line" style="color:#393A34"><span class="token comment" style="color:#999988;font-style:italic"># 1. Backup the current db</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">task backup:create</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain" style="display:inline-block"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain"></span><span class="token comment" style="color:#999988;font-style:italic"># 2. Update the image tag in the .env file</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain"></span><span class="token function" style="color:#d73a49">sed</span><span class="token plain"> </span><span class="token parameter variable" style="color:#36acaa">-i</span><span class="token plain"> </span><span class="token string" style="color:#e3116c">"s/^IMAGE_TAG=.*/IMAGE_TAG=2.22.0/"</span><span class="token plain"> .env</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain" style="display:inline-block"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain"></span><span class="token comment" style="color:#999988;font-style:italic"># 3. Pull the latest docker image</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">task pull</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain" style="display:inline-block"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain"></span><span class="token comment" style="color:#999988;font-style:italic"># 4. Start the docker container</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">task up</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain" style="display:inline-block"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain"></span><span class="token comment" style="color:#999988;font-style:italic"># 5. Enter container shell</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">task shell</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain" style="display:inline-block"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain"></span><span class="token comment" style="color:#999988;font-style:italic"># 6. Run the commands to update the configs</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">python manage.py migrate_configs</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">python manage.py reformat_configs</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">python manage.py initialize_configs</span><br></div></code></pre></div></div>
+<h2 class="anchor anchorTargetStickyNavbar_vJ4H" id="changelog">Changelog<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.22.0#changelog" class="hash-link" aria-label="Direct link to Changelog" title="Direct link to Changelog" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_vJ4H" id="frontend">Frontend<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.22.0#frontend" class="hash-link" aria-label="Direct link to Frontend" title="Direct link to Frontend" translate="no">​</a></h3>
+<h4 class="anchor anchorTargetStickyNavbar_vJ4H" id="-new-feature">🚀 New Feature<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.22.0#-new-feature" class="hash-link" aria-label="Direct link to 🚀 New Feature" title="Direct link to 🚀 New Feature" translate="no">​</a></h4>
+<ul>
+<li class=""><strong>run-table:</strong> add an Untriaged column (<a href="https://github.com/ts-factory/bublik-ui/commit/535492f9db99571b97133e8e0a83a9d6879d0cc1" target="_blank" rel="noopener noreferrer" class="">535492f</a>)</li>
+<li class=""><strong>issues:</strong> show the issue number on its pages (<a href="https://github.com/ts-factory/bublik-ui/commit/76cf7f2ef3f626f5dd63eeb61ad5fb152855fc37" target="_blank" rel="noopener noreferrer" class="">76cf7f2</a>)</li>
+<li class=""><strong>runs:</strong> keep important tags whole, behind a Beta flag (<a href="https://github.com/ts-factory/bublik-ui/commit/1ff2212a4dc1794f344eeede725de6b849336c6e" target="_blank" rel="noopener noreferrer" class="">1ff2212</a>)</li>
+<li class=""><strong>result-table:</strong> classify a result from its row's hover tray (<a href="https://github.com/ts-factory/bublik-ui/commit/0c5d54bf13f790abf638e681fc3be77627723879" target="_blank" rel="noopener noreferrer" class="">0c5d54b</a>)</li>
+<li class=""><strong>result-table:</strong> make the baseline one toggle chip over the parameters (<a href="https://github.com/ts-factory/bublik-ui/commit/e68d5df579a2877e7e21f74e3908e9612e413f46" target="_blank" rel="noopener noreferrer" class="">e68d5df</a>)</li>
+<li class=""><strong>dashboard:</strong> add an Exit TV mode button (<a href="https://github.com/ts-factory/bublik-ui/commit/1cd4b860bd58789dfc1e4f8e65c69c4d17d49a39" target="_blank" rel="noopener noreferrer" class="">1cd4b86</a>)</li>
+<li class=""><strong>runs:</strong> select all runs on the page (<a href="https://github.com/ts-factory/bublik-ui/commit/c5be9b8cd3ad38927d7c35e1b004df7d469f5933" target="_blank" rel="noopener noreferrer" class="">c5be9b8</a>)</li>
+<li class=""><strong>history:</strong> change dates from the legend (<a href="https://github.com/ts-factory/bublik-ui/commit/e4ca8319adeb5df0b1fcf77f3ed7105cfc9b7c34" target="_blank" rel="noopener noreferrer" class="">e4ca831</a>)</li>
+<li class=""><strong>sidebar:</strong> keep the end of a long run number in view, copy it with a click (<a href="https://github.com/ts-factory/bublik-ui/commit/6e09b82e2794c43eafdee614098f9ab4ccd56c41" target="_blank" rel="noopener noreferrer" class="">6e09b82</a>)</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_vJ4H" id="-bug-fix">🐛 Bug Fix<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.22.0#-bug-fix" class="hash-link" aria-label="Direct link to 🐛 Bug Fix" title="Direct link to 🐛 Bug Fix" translate="no">​</a></h4>
+<ul>
+<li class=""><strong>run-table:</strong> open only the tests counted in a column on Ctrl-click (<a href="https://github.com/ts-factory/bublik-ui/commit/5e639ba0fc03b640ae8049e61262315da49dbdb3" target="_blank" rel="noopener noreferrer" class="">5e639ba</a>)</li>
+<li class=""><strong>run-table:</strong> keep a row and its badge when its count falls to zero (<a href="https://github.com/ts-factory/bublik-ui/commit/32e8d1dd6d2439bf1c3923708c080474f23539c5" target="_blank" rel="noopener noreferrer" class="">32e8d1d</a>)</li>
+<li class=""><strong>run:</strong> keep the picked columns on Reset (<a href="https://github.com/ts-factory/bublik-ui/commit/505dce8342457ba9eaf3ed3d2999726bb5e407cb" target="_blank" rel="noopener noreferrer" class="">505dce8</a>)</li>
+<li class=""><strong>dashboard:</strong> show loading, not "No data", while a picked day loads (<a href="https://github.com/ts-factory/bublik-ui/commit/19e023f13b48e36b4dc1b1c045eacf1ded88d634" target="_blank" rel="noopener noreferrer" class="">19e023f</a>)</li>
+<li class=""><strong>log:</strong> render the test objective as markdown (<a href="https://github.com/ts-factory/bublik-ui/commit/2fc1ad93a24529bf8c72bf9ab677f3251dc98c74" target="_blank" rel="noopener noreferrer" class="">2fc1ad9</a>)</li>
+<li class=""><strong>runs:</strong> fold the selection popover when opening Multiple or Compare (<a href="https://github.com/ts-factory/bublik-ui/commit/36ecba8665d63be445b58c6dda889245773c3582" target="_blank" rel="noopener noreferrer" class="">36ecba8</a>)</li>
+<li class=""><strong>runs:</strong> centre the run ID chip on the row's border, as the comment chip is (<a href="https://github.com/ts-factory/bublik-ui/commit/dc94990af916fbed130654464eae0913ab657c6e" target="_blank" rel="noopener noreferrer" class="">dc94990</a>)</li>
+<li class=""><strong>meta-filter:</strong> keep chips, suggestions and hints on one line (<a href="https://github.com/ts-factory/bublik-ui/commit/ef67677ee65ed0ce9f160d56a279703cf387886a" target="_blank" rel="noopener noreferrer" class="">ef67677</a>)</li>
+</ul>
+<hr>
+<h3 class="anchor anchorTargetStickyNavbar_vJ4H" id="backend">Backend<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.22.0#backend" class="hash-link" aria-label="Direct link to Backend" title="Direct link to Backend" translate="no">​</a></h3>
+<h4 class="anchor anchorTargetStickyNavbar_vJ4H" id="-new-feature-1">🚀 New Feature<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.22.0#-new-feature-1" class="hash-link" aria-label="Direct link to 🚀 New Feature" title="Direct link to 🚀 New Feature" translate="no">​</a></h4>
+<ul>
+<li class=""><strong>run:</strong> count untriaged results in run statistics (<a href="https://github.com/ts-factory/bublik/commit/5a70e54d71ad4762e652be57c161eac0aab0b5fd" target="_blank" rel="noopener noreferrer" class="">5a70e54</a>)</li>
+<li class=""><strong>result:</strong> filter results by untriaged (<a href="https://github.com/ts-factory/bublik/commit/c6fec3e76c69d3f95ae1fb99eb94cdea72be342f" target="_blank" rel="noopener noreferrer" class="">c6fec3e</a>)</li>
+<li class=""><strong>result:</strong> give the objective in the details of a result (<a href="https://github.com/ts-factory/bublik/commit/0dd0427ea603887c05d8149c52ca22bf5b68458e" target="_blank" rel="noopener noreferrer" class="">0dd0427</a>)</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_vJ4H" id="-bug-fix-1">🐛 Bug Fix<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.22.0#-bug-fix-1" class="hash-link" aria-label="Direct link to 🐛 Bug Fix" title="Direct link to 🐛 Bug Fix" translate="no">​</a></h4>
+<ul>
+<li class=""><strong>dashboard:</strong> fix conclusion of live runs that lost their import context (<a href="https://github.com/ts-factory/bublik/commit/54e7e37e86336f1d543c392092689459c25c4d6d" target="_blank" rel="noopener noreferrer" class="">54e7e37</a>)</li>
+<li class=""><strong>importruns:</strong> fix server errors being taken for missing run files (<a href="https://github.com/ts-factory/bublik/commit/c26fee7b05a7a42d6d08f0b1a5de05eb066860c7" target="_blank" rel="noopener noreferrer" class="">c26fee7</a>)</li>
+<li class=""><strong>importruns:</strong> fix hashes not matching saved metas after errors (<a href="https://github.com/ts-factory/bublik/commit/ceb421b9050b63221ae06b90571516b14447fc3f" target="_blank" rel="noopener noreferrer" class="">ceb421b</a>)</li>
+<li class=""><strong>management:</strong> fix active config being replaced after reformatting (<a href="https://github.com/ts-factory/bublik/commit/de1eb62bf14c199a0585d1cdd10c0f61e1fc6288" target="_blank" rel="noopener noreferrer" class="">de1eb62</a>)</li>
+<li class=""><strong>result:</strong> show verdicts in the order of the log (<a href="https://github.com/ts-factory/bublik/commit/881af169e83ea5bfa88ac9844636a90cacf06712" target="_blank" rel="noopener noreferrer" class="">881af16</a>)</li>
+<li class=""><strong>meta:</strong> keep expectations from losing their expected results (<a href="https://github.com/ts-factory/bublik/commit/5163153db897c7d87eb2ef01ac9d8efe055b36b7" target="_blank" rel="noopener noreferrer" class="">5163153</a>)</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_vJ4H" id="-performance">⚡ Performance<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.22.0#-performance" class="hash-link" aria-label="Direct link to ⚡ Performance" title="Direct link to ⚡ Performance" translate="no">​</a></h4>
+<ul>
+<li class=""><strong>dashboard:</strong> improve performance by getting sources of all runs at once (<a href="https://github.com/ts-factory/bublik/commit/c647f6745b59cabf074b15355b173fd95edd7b52" target="_blank" rel="noopener noreferrer" class="">c647f67</a>)</li>
+<li class=""><strong>dashboard:</strong> improve performance by fetching metas of all runs at once (<a href="https://github.com/ts-factory/bublik/commit/780b721cc08842735345c0ac6556ef2c2b35a2c3" target="_blank" rel="noopener noreferrer" class="">780b721</a>)</li>
+<li class=""><strong>run stats:</strong> improve performance by getting states of all runs at once (<a href="https://github.com/ts-factory/bublik/commit/e20879df3561b759f2b0acddeeeed7ad670d76ad" target="_blank" rel="noopener noreferrer" class="">e20879d</a>)</li>
+<li class=""><strong>report:</strong> speed up finding report configs applicable to runs (<a href="https://github.com/ts-factory/bublik/commit/bab4b2fbc70c1313237ae4aade4323fd0930145f" target="_blank" rel="noopener noreferrer" class="">bab4b2f</a>)</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_vJ4H" id="️-code-refactoring">♻️ Code Refactoring<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.22.0#%EF%B8%8F-code-refactoring" class="hash-link" aria-label="Direct link to ♻️ Code Refactoring" title="Direct link to ♻️ Code Refactoring" translate="no">​</a></h4>
+<ul>
+<li class=""><strong>importruns:</strong> remove outdated error-prone metadata generation (<a href="https://github.com/ts-factory/bublik/commit/90b6d831ff27823e829ff8e848ece76c77dd52c1" target="_blank" rel="noopener noreferrer" class="">90b6d83</a>)</li>
+<li class=""><strong>config:</strong> remove unused setting for metadata generation files (<a href="https://github.com/ts-factory/bublik/commit/6d93e7beb24b083eee07060ac573d63ea428a8d2" target="_blank" rel="noopener noreferrer" class="">6d93e7b</a>)</li>
+<li class=""><strong>cache:</strong> remove the never filled dashboard cache key (<a href="https://github.com/ts-factory/bublik/commit/04bc51d2c9d11ddb645c8d05b52084e84dc835a1" target="_blank" rel="noopener noreferrer" class="">04bc51d</a>)</li>
+<li class=""><strong>dashboard:</strong> prepare API module for independent evolution (<a href="https://github.com/ts-factory/bublik/commit/cff0d4114001d45d504b682c8ed5c9f1e0374d34" target="_blank" rel="noopener noreferrer" class="">cff0d41</a>)</li>
+<li class=""><strong>dashboard:</strong> introduce DTO-based service contracts (<a href="https://github.com/ts-factory/bublik/commit/96afe48dde43904332126a8de9b67eb57dbb5450" target="_blank" rel="noopener noreferrer" class="">96afe48</a>)</li>
+<li class=""><strong>dashboard:</strong> drop RetrieveModelMixin from DashboardViewSet (<a href="https://github.com/ts-factory/bublik/commit/e7d3f72ea345068b2cd7856b56b6d5a7ac119253" target="_blank" rel="noopener noreferrer" class="">e7d3f72</a>)</li>
+<li class=""><strong>analytics:</strong> prepare API module for independent evolution (<a href="https://github.com/ts-factory/bublik/commit/1caf348b8bd0d26ff3ec52731f49a89e6cf0e18d" target="_blank" rel="noopener noreferrer" class="">1caf348</a>)</li>
+<li class=""><strong>analytics:</strong> introduce DTO-based service contracts (<a href="https://github.com/ts-factory/bublik/commit/a4e8dd546120f8e02828f9a7c849b00b681c2566" target="_blank" rel="noopener noreferrer" class="">a4e8dd5</a>)</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_vJ4H" id="-chores">📦 Chores<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.22.0#-chores" class="hash-link" aria-label="Direct link to 📦 Chores" title="Direct link to 📦 Chores" translate="no">​</a></h4>
+<ul>
+<li class=""><strong>dashboard:</strong> align OpenAPI schemas with actual API responses (<a href="https://github.com/ts-factory/bublik/commit/3f6e055b2dfe352050c8df32fcc1d4718f61f3eb" target="_blank" rel="noopener noreferrer" class="">3f6e055</a>)</li>
+<li class=""><strong>analytics:</strong> align OpenAPI schema with actual API response (<a href="https://github.com/ts-factory/bublik/commit/3e490c940562afec52b1704f7d391f328b3542f8" target="_blank" rel="noopener noreferrer" class="">3e490c9</a>)</li>
+</ul>
+<hr>
+<h3 class="anchor anchorTargetStickyNavbar_vJ4H" id="docker">Docker<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.22.0#docker" class="hash-link" aria-label="Direct link to Docker" title="Direct link to Docker" translate="no">​</a></h3>
+<h4 class="anchor anchorTargetStickyNavbar_vJ4H" id="-bug-fix-2">🐛 Bug Fix<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.22.0#-bug-fix-2" class="hash-link" aria-label="Direct link to 🐛 Bug Fix" title="Direct link to 🐛 Bug Fix" translate="no">​</a></h4>
+<ul>
+<li class=""><strong>bootstrap:</strong> bring the config templates up to the current formats (<a href="https://github.com/ts-factory/bublik-docker/commit/90c0baa3b9b1c39c8f564d854f84aca4ed7a84ac" target="_blank" rel="noopener noreferrer" class="">90c0baa</a>)</li>
+<li class=""><strong>bootstrap:</strong> leave TLS off for the local mail server (<a href="https://github.com/ts-factory/bublik-docker/commit/c4f65cad17a8115b907fa0ca3b7b5e0b105ba2d3" target="_blank" rel="noopener noreferrer" class="">c4f65ca</a>)</li>
+</ul>]]></content:encoded>
+            <category>release</category>
+        </item>
         <item>
             <title><![CDATA[Release v2.21.0]]></title>
             <link>https://ts-factory.github.io/bublik-release/blog/release-v2.21.0</link>
@@ -3565,166 +3854,6 @@ other users via <code>scp</code></p></div></div>
 <li class=""><strong>deploy:</strong> fix incompatibility with Debian 13 (<a href="https://github.com/ts-factory/bublik/commit/a4b8f4748b0c33e9bd004c1aaee6ceaaa30eaf62" target="_blank" rel="noopener noreferrer" class="">a4b8f47</a>)</li>
 <li class=""><strong>readme:</strong> reflect compatibility with Python 3.13 (<a href="https://github.com/ts-factory/bublik/commit/aabd0a2f448e78cd7e560c5956b39047cf1edd5b" target="_blank" rel="noopener noreferrer" class="">aabd0a2</a>)</li>
 <li class=""><strong>requirements:</strong> update Django version to pick up bug fixes (<a href="https://github.com/ts-factory/bublik/commit/7122db6def6bf27b9b9e9a338bb135e45851c877" target="_blank" rel="noopener noreferrer" class="">7122db6</a>)</li>
-</ul>]]></content:encoded>
-            <category>release</category>
-        </item>
-        <item>
-            <title><![CDATA[Release v2.2.0]]></title>
-            <link>https://ts-factory.github.io/bublik-release/blog/release-v2.2.0</link>
-            <guid>https://ts-factory.github.io/bublik-release/blog/release-v2.2.0</guid>
-            <pubDate>Thu, 02 Oct 2025 00:00:00 GMT</pubDate>
-            <description><![CDATA[We're excited to announce the release of Bublik v2.2.0!]]></description>
-            <content:encoded><![CDATA[<p>We're excited to announce the release of Bublik v2.2.0! <br>
-This update brings several improvements to configuration management, enhanced UI polish, and important bug fixes.</p>
-<h3 class="anchor anchorTargetStickyNavbar_vJ4H" id="ui-improvements">UI Improvements<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.2.0#ui-improvements" class="hash-link" aria-label="Direct link to UI Improvements" title="Direct link to UI Improvements" translate="no">​</a></h3>
-<ul>
-<li class="">Refined the settings dropdown with improved icon sizing and styling</li>
-<li class="">Updated the "Expose" button icon in test results for better clarity</li>
-<li class="">Made default history links bold for easier identification</li>
-<li class="">Fixed button disabled state colors for better visual consistency</li>
-<li class="">Dimmed placeholder text in input fields for improved readability</li>
-</ul>
-<h2 class="anchor anchorTargetStickyNavbar_vJ4H" id="highlights">Highlights<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.2.0#highlights" class="hash-link" aria-label="Direct link to Highlights" title="Direct link to Highlights" translate="no">​</a></h2>
-<h3 class="anchor anchorTargetStickyNavbar_vJ4H" id="configuration-management-enhancements">Configuration Management Enhancements<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.2.0#configuration-management-enhancements" class="hash-link" aria-label="Direct link to Configuration Management Enhancements" title="Direct link to Configuration Management Enhancements" translate="no">​</a></h3>
-<p>Added a new button to view configuration schemas, making it easier to understand config structure
-Improved config filtering to show only currently selected projects and configurations
-Better error handling and validation feedback in config creation and update forms</p>
-<p>Button to view config schema:</p>
-<p><img decoding="async" loading="lazy" alt="Config Schema Button" src="https://ts-factory.github.io/bublik-release/assets/images/config-1-788332e490aee5f6a369776627615052.webp" width="3350" height="2084" class="img_kwGz"></p>
-<p>Schema View:</p>
-<p><img decoding="async" loading="lazy" alt="Config Schema" src="https://ts-factory.github.io/bublik-release/assets/images/config-2-d9319ec21606a5ad811eb531f3b8c615.webp" width="3410" height="2119" class="img_kwGz"></p>
-<h3 class="anchor anchorTargetStickyNavbar_vJ4H" id="new-link-to-history">New Link To History<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.2.0#new-link-to-history" class="hash-link" aria-label="Direct link to New Link To History" title="Direct link to New Link To History" translate="no">​</a></h3>
-<p><img decoding="async" loading="lazy" alt="New History Link" src="https://ts-factory.github.io/bublik-release/assets/images/run-link-3ed1e9d9d4451593e71efd432097977c.webp" width="1212" height="1099" class="img_kwGz"></p>
-<h3 class="anchor anchorTargetStickyNavbar_vJ4H" id="user-experience-updates">User Experience Updates<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.2.0#user-experience-updates" class="hash-link" aria-label="Direct link to User Experience Updates" title="Direct link to User Experience Updates" translate="no">​</a></h3>
-<p>Changed default links to point directly to history pages
-Adjusted admin-only actions visibility based on user permissions
-Improved project card display in config list view</p>
-<h2 class="anchor anchorTargetStickyNavbar_vJ4H" id="admin-section">Admin Section<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.2.0#admin-section" class="hash-link" aria-label="Direct link to Admin Section" title="Direct link to Admin Section" translate="no">​</a></h2>
-<h3 class="anchor anchorTargetStickyNavbar_vJ4H" id="backend-update">Backend Update<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.2.0#backend-update" class="hash-link" aria-label="Direct link to Backend Update" title="Direct link to Backend Update" translate="no">​</a></h3>
-<ol>
-<li class=""><code>cd bublik</code></li>
-<li class=""><code>git remote update</code></li>
-<li class=""><code>git checkout v2.2.0</code></li>
-<li class=""><code>./scripts/deploy --steps pip_requirements django_settings migrate_db per_project_conf run_services</code></li>
-</ol>
-<h3 class="anchor anchorTargetStickyNavbar_vJ4H" id="frontend-update">Frontend Update<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.2.0#frontend-update" class="hash-link" aria-label="Direct link to Frontend Update" title="Direct link to Frontend Update" translate="no">​</a></h3>
-<ol>
-<li class="">Trigger the workflow in your frontend repository</li>
-<li class="">Synchronize the mirrors</li>
-<li class=""><code>cd bublik-ui</code></li>
-<li class=""><code>git remote update</code></li>
-<li class=""><code>git checkout v2.2.0</code></li>
-</ol>
-<h3 class="anchor anchorTargetStickyNavbar_vJ4H" id="documentation-update">Documentation Update<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.2.0#documentation-update" class="hash-link" aria-label="Direct link to Documentation Update" title="Direct link to Documentation Update" translate="no">​</a></h3>
-<ol>
-<li class="">Trigger the workflow in your frontend repository</li>
-<li class="">Synchronize the mirrors</li>
-<li class=""><code>cd bublik-docs</code></li>
-<li class=""><code>git remote update</code></li>
-<li class=""><code>git checkout v2.2.0</code></li>
-</ol>
-<h3 class="anchor anchorTargetStickyNavbar_vJ4H" id="docker-instance-update">Docker Instance Update<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.2.0#docker-instance-update" class="hash-link" aria-label="Direct link to Docker Instance Update" title="Direct link to Docker Instance Update" translate="no">​</a></h3>
-<ol>
-<li class="">Add following variables to your <code>.env</code> file:</li>
-</ol>
-<div class="language-text codeBlockContainer_b6R5 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_he_m"><pre tabindex="0" class="prism-code language-text codeBlock_p1Hz thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_iZdR"><div class="token-line" style="color:#393A34"><span class="token plain">BUBLIK_DOCKER_DJANGO_HOST_PROXY=127.0.0.1</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">BUBLIK_DOCKER_TE_LOG_SERVER_HOST=127.0.0.1</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">BUBLIK_DOCKER_DOCS_HOST=127.0.0.1</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">FLOWER_HOST=127.0.0.1</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">BUBLIK_DOCKER_BUBLIK_UI_HOST=127.0.0.1</span><br></div></code></pre></div></div>
-<blockquote>
-<p><strong>Note</strong> it's also recommended to change all references from <code>localhost</code> to <code>127.0.0.1</code></p>
-</blockquote>
-<ol start="2">
-<li class=""><code>task backup:create</code></li>
-<li class="">Open your <code>.env</code> file and change <code>IMAGE_TAG</code> to <code>2.2.0</code></li>
-<li class=""><code>task pull</code></li>
-<li class=""><code>task up</code></li>
-<li class=""><code>task shell</code> - to enter django container</li>
-<li class=""><code>python manage.py reformat_configs</code></li>
-</ol>
-<h2 class="anchor anchorTargetStickyNavbar_vJ4H" id="changelog">Changelog<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.2.0#changelog" class="hash-link" aria-label="Direct link to Changelog" title="Direct link to Changelog" translate="no">​</a></h2>
-<h3 class="anchor anchorTargetStickyNavbar_vJ4H" id="frontend">Frontend<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.2.0#frontend" class="hash-link" aria-label="Direct link to Frontend" title="Direct link to Frontend" translate="no">​</a></h3>
-<h4 class="anchor anchorTargetStickyNavbar_vJ4H" id="-new-feature">🚀 New Feature<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.2.0#-new-feature" class="hash-link" aria-label="Direct link to 🚀 New Feature" title="Direct link to 🚀 New Feature" translate="no">​</a></h4>
-<ul>
-<li class=""><strong>config:</strong> add button to view config schema (<a href="https://github.com/ts-factory/bublik-ui/commit/eed4e0b0b060cf379a348759b0d406c3fbbb0a5c" target="_blank" rel="noopener noreferrer" class="">eed4e0b</a>)</li>
-<li class=""><strong>config:</strong> show only projects/configs that are currently selected (<a href="https://github.com/ts-factory/bublik-ui/commit/9dd52b14868dd3af23bdf39b27c5cdc4668ae7b1" target="_blank" rel="noopener noreferrer" class="">9dd52b1</a>)</li>
-</ul>
-<h4 class="anchor anchorTargetStickyNavbar_vJ4H" id="-polish">💅 Polish<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.2.0#-polish" class="hash-link" aria-label="Direct link to 💅 Polish" title="Direct link to 💅 Polish" translate="no">​</a></h4>
-<ul>
-<li class=""><strong>config:</strong> [settings] improve sizing of icon and styling of dropdown (<a href="https://github.com/ts-factory/bublik-ui/commit/c0c26f6b668391cfc10a8b2958d4975dd5cc3b07" target="_blank" rel="noopener noreferrer" class="">c0c26f6</a>)</li>
-<li class=""><strong>run:</strong> [results] change <code>Expose</code> button icon (<a href="https://github.com/ts-factory/bublik-ui/commit/c131cb5341e176a2197156109f45cd036860084d" target="_blank" rel="noopener noreferrer" class="">c131cb5</a>)</li>
-<li class=""><strong>run:</strong> [results] make default history link bold (<a href="https://github.com/ts-factory/bublik-ui/commit/2106fa52a21ef196aac0d0fc9bbf1148e623de2a" target="_blank" rel="noopener noreferrer" class="">2106fa5</a>)</li>
-<li class=""><strong>ui:</strong> [button] fix disabled state color (<a href="https://github.com/ts-factory/bublik-ui/commit/9858ac1450960537634262ed3b9b40ebf507ebaa" target="_blank" rel="noopener noreferrer" class="">9858ac1</a>)</li>
-<li class=""><strong>ui:</strong> make placeholder text color dimmer for inputs (<a href="https://github.com/ts-factory/bublik-ui/commit/8b9d38dfb70ef5874c9da0023a1427e6ca2314cb" target="_blank" rel="noopener noreferrer" class="">8b9d38d</a>)</li>
-</ul>
-<h4 class="anchor anchorTargetStickyNavbar_vJ4H" id="-bug-fix">🐛 Bug Fix<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.2.0#-bug-fix" class="hash-link" aria-label="Direct link to 🐛 Bug Fix" title="Direct link to 🐛 Bug Fix" translate="no">​</a></h4>
-<ul>
-<li class=""><strong>config:</strong> [update] display validation error in case of error (<a href="https://github.com/ts-factory/bublik-ui/commit/e4cdcce2ef269ceeaebc2f48886d5a7422113f7c" target="_blank" rel="noopener noreferrer" class="">e4cdcce</a>)</li>
-<li class=""><strong>config:</strong> outdated config list after auth (<a href="https://github.com/ts-factory/bublik-ui/commit/41c7b74fcc9e8379d0769ed7028378dd703a3641" target="_blank" rel="noopener noreferrer" class="">41c7b74</a>)</li>
-<li class=""><strong>config:</strong> overlapping editor line numbers (<a href="https://github.com/ts-factory/bublik-ui/commit/4366ff12c67a8c7e75e37ea120deff9154a7ebb8" target="_blank" rel="noopener noreferrer" class="">4366ff1</a>)</li>
-<li class=""><strong>dashboard:</strong> missing project name for selected project (<a href="https://github.com/ts-factory/bublik-ui/commit/534485d827d1087b5e7525e1352db13f41c53c63" target="_blank" rel="noopener noreferrer" class="">534485d</a>)</li>
-</ul>
-<h4 class="anchor anchorTargetStickyNavbar_vJ4H" id="-code-refactoring">♻ Code Refactoring<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.2.0#-code-refactoring" class="hash-link" aria-label="Direct link to ♻ Code Refactoring" title="Direct link to ♻ Code Refactoring" translate="no">​</a></h4>
-<ul>
-<li class=""><strong>config:</strong> [list] show all project cards by default (<a href="https://github.com/ts-factory/bublik-ui/commit/e6e89e091ae87ab8f3701de494739fca998ee0ea" target="_blank" rel="noopener noreferrer" class="">e6e89e0</a>)</li>
-<li class=""><strong>config:</strong> disable/hide admin only actions (<a href="https://github.com/ts-factory/bublik-ui/commit/2c0f7da5828b2592e6da87cd470ff680f179f631" target="_blank" rel="noopener noreferrer" class="">2c0f7da</a>)</li>
-<li class=""><strong>config:</strong> improve error handling for config create/update forms (<a href="https://github.com/ts-factory/bublik-ui/commit/e01691b031fd04f88a265d22aec777c54a66c076" target="_blank" rel="noopener noreferrer" class="">e01691b</a>)</li>
-</ul>
-<h4 class="anchor anchorTargetStickyNavbar_vJ4H" id="-chores">📦 Chores<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.2.0#-chores" class="hash-link" aria-label="Direct link to 📦 Chores" title="Direct link to 📦 Chores" translate="no">​</a></h4>
-<ul>
-<li class=""><strong>config:</strong> remove redundant code (<a href="https://github.com/ts-factory/bublik-ui/commit/8509e01c9bfae956f97e4c9a39de8a78521cfd21" target="_blank" rel="noopener noreferrer" class="">8509e01</a>)</li>
-<li class=""><strong>run:</strong> [results] change order of result table columns (<a href="https://github.com/ts-factory/bublik-ui/commit/18f0ff6711bb62eb47f4dde03dbf17033dc92b83" target="_blank" rel="noopener noreferrer" class="">18f0ff6</a>)</li>
-<li class=""><strong>run:</strong> [results] swap <code>prefilled</code> and <code>direct</code> order (<a href="https://github.com/ts-factory/bublik-ui/commit/52e0ddf6ff76baac425c9f6163f8cbde75148da9" target="_blank" rel="noopener noreferrer" class="">52e0ddf</a>)</li>
-<li class=""><strong>run:</strong> change default link to direct to history (<a href="https://github.com/ts-factory/bublik-ui/commit/4dd7997716c3e09efa3223ff8dcf73164e531555" target="_blank" rel="noopener noreferrer" class="">4dd7997</a>)</li>
-</ul>
-<hr>
-<h3 class="anchor anchorTargetStickyNavbar_vJ4H" id="backend">Backend<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.2.0#backend" class="hash-link" aria-label="Direct link to Backend" title="Direct link to Backend" translate="no">​</a></h3>
-<h4 class="anchor anchorTargetStickyNavbar_vJ4H" id="-bug-fix-1">🐛 Bug Fix<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.2.0#-bug-fix-1" class="hash-link" aria-label="Direct link to 🐛 Bug Fix" title="Direct link to 🐛 Bug Fix" translate="no">​</a></h4>
-<ul>
-<li class=""><strong>urls:</strong> fix short URLs to work with multi-segment project names (<a href="https://github.com/ts-factory/bublik/commit/19bfad3884e38ca9d32a2056d087243c2e1e76f2" target="_blank" rel="noopener noreferrer" class="">19bfad3</a>)</li>
-<li class=""><strong>history:</strong> fix filtering by parameters (<a href="https://github.com/ts-factory/bublik/commit/99507f9306c216c130ea080c60844060cfb0cfba" target="_blank" rel="noopener noreferrer" class="">99507f9</a>)</li>
-<li class=""><strong>importruns:</strong> fix JSON log retrieval (<a href="https://github.com/ts-factory/bublik/commit/27af54e9adac6fcb3f1821c769a37582493b3109" target="_blank" rel="noopener noreferrer" class="">27af54e</a>)</li>
-<li class=""><strong>importruns:</strong> fix added tags count logging and redundant lookup (<a href="https://github.com/ts-factory/bublik/commit/3c75a932035e1c5466278b91ce7913170b574e5f" target="_blank" rel="noopener noreferrer" class="">3c75a93</a>)</li>
-<li class=""><strong>importruns:</strong> ensure runs are linked to projects in live import (<a href="https://github.com/ts-factory/bublik/commit/818833bfe07c721ff890241c4e7fbeee10e0faf6" target="_blank" rel="noopener noreferrer" class="">818833b</a>)</li>
-<li class=""><strong>management:</strong> ensure project configs migrate if missing (<a href="https://github.com/ts-factory/bublik/commit/8271c83fb66860cfa883fbca2ef34d3e42d2c7e6" target="_blank" rel="noopener noreferrer" class="">8271c83</a>)</li>
-<li class=""><strong>management:</strong> fix retired project recreation during config setup (<a href="https://github.com/ts-factory/bublik/commit/b1cdf530384ddd3640109f03fbbd28f290651e23" target="_blank" rel="noopener noreferrer" class="">b1cdf53</a>)</li>
-<li class=""><strong>management:</strong> prevent redundant validation errors in config reformatting (<a href="https://github.com/ts-factory/bublik/commit/0c2d59e703847b0635535fa20b9f2493f5912ea6" target="_blank" rel="noopener noreferrer" class="">0c2d59e</a>)</li>
-<li class=""><strong>management:</strong> ensure unique config content after reformatting (<a href="https://github.com/ts-factory/bublik/commit/6417dc907397268933f192781ee69af1c38d6ac9" target="_blank" rel="noopener noreferrer" class="">6417dc9</a>)</li>
-</ul>
-<h4 class="anchor anchorTargetStickyNavbar_vJ4H" id="-new-feature-1">🚀 New Feature<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.2.0#-new-feature-1" class="hash-link" aria-label="Direct link to 🚀 New Feature" title="Direct link to 🚀 New Feature" translate="no">​</a></h4>
-<ul>
-<li class=""><strong>importruns:</strong> prioritize project name from import argument over meta (<a href="https://github.com/ts-factory/bublik/commit/e872219b4f9a9fa6aa0b941f111c178a38b51ae5" target="_blank" rel="noopener noreferrer" class="">e872219</a>)</li>
-<li class=""><strong>config:</strong> relax configuration content uniqueness (<a href="https://github.com/ts-factory/bublik/commit/c68f040140a46e930e0f2cbf1bac1f23e5977fd5" target="_blank" rel="noopener noreferrer" class="">c68f040</a>)</li>
-<li class=""><strong>management:</strong> improve access to full project meta categories (<a href="https://github.com/ts-factory/bublik/commit/c615ae719c56274ef42dc48e7dd2fd1f0b38a9c4" target="_blank" rel="noopener noreferrer" class="">c615ae7</a>)</li>
-<li class=""><strong>settings:</strong> enable colored output for console messages (<a href="https://github.com/ts-factory/bublik/commit/0c2c84fe0ac581115edac59a243ccc59ec0e6b1d" target="_blank" rel="noopener noreferrer" class="">0c2c84f</a>)</li>
-<li class=""><strong>config:</strong> improve meta config content (<a href="https://github.com/ts-factory/bublik/commit/1e7edfc74933a0bc0ef839ad351f337c82585377" target="_blank" rel="noopener noreferrer" class="">1e7edfc</a>)</li>
-<li class=""><strong>config:</strong> standardize selected meta categories (<a href="https://github.com/ts-factory/bublik/commit/9ace6ca60d0437d0c06bb10aebfcbc036096ffb1" target="_blank" rel="noopener noreferrer" class="">9ace6ca</a>)</li>
-<li class=""><strong>config:</strong> include meta config in initialized configs (<a href="https://github.com/ts-factory/bublik/commit/8eda6de18cc5e3a539f6e34bf47af30db5616264" target="_blank" rel="noopener noreferrer" class="">8eda6de</a>)</li>
-<li class=""><strong>config:</strong> enable dashboard navigation by default (<a href="https://github.com/ts-factory/bublik/commit/a60b03cb119fc468d77ec5e793237370786d918b" target="_blank" rel="noopener noreferrer" class="">a60b03c</a>)</li>
-<li class=""><strong>config:</strong> enforce project filters and permissions in queryset (<a href="https://github.com/ts-factory/bublik/commit/b9cb5776452fe8339edf743f660738f095c2c203" target="_blank" rel="noopener noreferrer" class="">b9cb577</a>)</li>
-<li class=""><strong>run data:</strong> add configuration to run details (<a href="https://github.com/ts-factory/bublik/commit/68173181bde7f349e8c471566fe3137605dd01a9" target="_blank" rel="noopener noreferrer" class="">6817318</a>), closes <a href="https://github.com/ts-factory/bublik/issues/205" target="_blank" rel="noopener noreferrer" class="">#205</a></li>
-</ul>
-<h4 class="anchor anchorTargetStickyNavbar_vJ4H" id="️-code-refactoring">♻️ Code Refactoring<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.2.0#%EF%B8%8F-code-refactoring" class="hash-link" aria-label="Direct link to ♻️ Code Refactoring" title="Direct link to ♻️ Code Refactoring" translate="no">​</a></h4>
-<ul>
-<li class=""><strong>importruns:</strong> unify error logging (<a href="https://github.com/ts-factory/bublik/commit/9a712afdbf220b6e55bd0959aab7c79066c807fe" target="_blank" rel="noopener noreferrer" class="">9a712af</a>)</li>
-<li class=""><strong>config:</strong> ensure consistent activation on deletion (<a href="https://github.com/ts-factory/bublik/commit/ce626243c567cfd272afabf039e6db905e41a13e" target="_blank" rel="noopener noreferrer" class="">ce62624</a>)</li>
-<li class=""><strong>config:</strong> strengthen data integrity for active configs (<a href="https://github.com/ts-factory/bublik/commit/d5901cc1d7c485c7c84aa0669a48ce5d204e7ebe" target="_blank" rel="noopener noreferrer" class="">d5901cc</a>)</li>
-<li class=""><strong>config:</strong> ensure valid created value (<a href="https://github.com/ts-factory/bublik/commit/bd3dc1eeaf9306d506b5cce895100b111f86e97e" target="_blank" rel="noopener noreferrer" class="">bd3dc1e</a>)</li>
-<li class=""><strong>config:</strong> ensure clean and reliable version assignment (<a href="https://github.com/ts-factory/bublik/commit/2757a2afa63fa53f8f941a3a9acc3c8d22038323" target="_blank" rel="noopener noreferrer" class="">2757a2a</a>)</li>
-<li class=""><strong>config:</strong> ensure clean serialization and API (<a href="https://github.com/ts-factory/bublik/commit/9c00b76deec9fc51b3fb933d666c89affde378f0" target="_blank" rel="noopener noreferrer" class="">9c00b76</a>)</li>
-<li class=""><strong>management:</strong> remove misleading config names arg from meta categorization (<a href="https://github.com/ts-factory/bublik/commit/615582c34bb46f17916360bb3764b127c6dc16f3" target="_blank" rel="noopener noreferrer" class="">615582c</a>)</li>
-<li class=""><strong>config:</strong> remove redundant permission check (<a href="https://github.com/ts-factory/bublik/commit/b752268be03096d37a699aa8791dc5cc87f91f1f" target="_blank" rel="noopener noreferrer" class="">b752268</a>)</li>
-</ul>
-<h4 class="anchor anchorTargetStickyNavbar_vJ4H" id="-chores-1">📦 Chores<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.2.0#-chores-1" class="hash-link" aria-label="Direct link to 📦 Chores" title="Direct link to 📦 Chores" translate="no">​</a></h4>
-<ul>
-<li class=""><strong>requirements:</strong> update packages versions to pick up bug fixes (<a href="https://github.com/ts-factory/bublik/commit/411aacd2cdb4fc7c7656b1f8648fa4aa8ba63451" target="_blank" rel="noopener noreferrer" class="">411aacd</a>)</li>
-<li class=""><strong>managemant:</strong> log config source directory in config migration command (<a href="https://github.com/ts-factory/bublik/commit/077bfc7243e0870c1083aa99777e0fdd873cbb81" target="_blank" rel="noopener noreferrer" class="">077bfc7</a>)</li>
-<li class=""><strong>management:</strong> clarify meta categorization project-specific logs (<a href="https://github.com/ts-factory/bublik/commit/e45a7eb865cbe2b0cc0ae05a729ca014a37a4c5e" target="_blank" rel="noopener noreferrer" class="">e45a7eb</a>)</li>
-<li class=""><strong>management:</strong> clarify the reformatting config label (<a href="https://github.com/ts-factory/bublik/commit/5656bde3762e93552318ac3bec840583e146eb08" target="_blank" rel="noopener noreferrer" class="">5656bde</a>)</li>
-<li class=""><strong>management:</strong> simplify reformatting log analysis by sorting configs (<a href="https://github.com/ts-factory/bublik/commit/a299f978d8f01f60655e914f700dae0bc4daf563" target="_blank" rel="noopener noreferrer" class="">a299f97</a>)</li>
-<li class=""><strong>management:</strong> improve readability of config reformatting logs (<a href="https://github.com/ts-factory/bublik/commit/403ceb44cefb119c88b4c00252371151a8175a24" target="_blank" rel="noopener noreferrer" class="">403ceb4</a>)</li>
-<li class=""><strong>config:</strong> annotate meta config JSON schema for clarity (<a href="https://github.com/ts-factory/bublik/commit/6e40f93c08e7a6ac8b0f47846f7e2f22d066cd98" target="_blank" rel="noopener noreferrer" class="">6e40f93</a>)</li>
-</ul>
-<h4 class="anchor anchorTargetStickyNavbar_vJ4H" id="-cleanup">🧹 Cleanup<a href="https://ts-factory.github.io/bublik-release/blog/release-v2.2.0#-cleanup" class="hash-link" aria-label="Direct link to 🧹 Cleanup" title="Direct link to 🧹 Cleanup" translate="no">​</a></h4>
-<ul>
-<li class=""><strong>run data:</strong> fix variable shadowing in metadata grouping (<a href="https://github.com/ts-factory/bublik/commit/68d92d17e6820367e8c3a37e2941622aeec8632f" target="_blank" rel="noopener noreferrer" class="">68d92d1</a>)</li>
 </ul>]]></content:encoded>
             <category>release</category>
         </item>
